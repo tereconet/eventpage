@@ -284,7 +284,7 @@
 
     <div class="content" id="formWrapper">
       <div class="inapp-banner" id="inAppBanner">
-        <strong>Browser Notice:</strong> You are viewing this form in an in-app browser (Facebook/Messenger/Zalo). If you are located <strong>45 km or more</strong> from the venue and wish to register for <strong>Online (Zoom)</strong> attendance, please tap the <strong>⋯</strong> icon in the corner and select <strong>Open in Browser (Safari / Chrome)</strong> to enable GPS verification.
+        <strong>Browser Notice:</strong> You are viewing this form in an in-app browser (Facebook/Messenger/Zalo). If you are located <strong>25 km or more</strong> from the venue and wish to register for <strong>Online (Zoom)</strong> attendance, please tap the <strong>⋯</strong> icon in the corner and select <strong>Open in Browser (Safari / Chrome)</strong> to enable GPS verification.
         <div style="margin-top:8px;">
           <button type="button" class="btn-secondary" onclick="copyPageLink()">Copy Form Link</button>
         </div>
@@ -295,7 +295,7 @@
         <ul>
           <li><strong>Time:</strong> 08:30 AM – 11:30 AM, 05/12/2026</li>
           <li><strong>Venue:</strong> Phương Nam Education, 357 Lê Hồng Phong Street, Vườn Lài Ward, Hồ Chí Minh City (Onsite) &amp; Online via Zoom</li>
-          <li><strong>Online Attendance Policy:</strong> Online participation via Zoom (<strong>limited to 50 slots</strong>) is reserved exclusively for participants located <strong>45 km or more</strong> from the venue (verified via real-time GPS; VPNs are not supported).</li>
+          <li><strong>Online Attendance Policy:</strong> Online participation via Zoom (<strong>limited to 50 slots</strong>) is reserved exclusively for participants located <strong>25 km or more</strong> from the venue (verified via real-time GPS; VPNs are not supported).</li>
         </ul>
         <h2>Eligibility &amp; Attendance Fee</h2>
         <ul>
@@ -327,11 +327,11 @@
               <div class="mode-header">
                 <label class="mode-left" style="cursor:inherit;">
                   <input type="radio" name="attendanceMode" id="onlineRadio" value="Online" disabled onchange="syncModeUI()" />
-                  <span>Online Attendance via Zoom (Distance ≥ 45 km)</span>
+                  <span>Online Attendance via Zoom (Distance ≥ 25 km)</span>
                 </label>
                 <span class="slot-badge" id="slotBadge">Checking slots...</span>
               </div>
-              <p class="mode-desc">Exclusively for participants outside Ho Chi Minh City or overseas (≥ 45 km from venue, capped at 50 slots).</p>
+              <p class="mode-desc">Exclusively for participants located ≥ 25 km from the venue (capped at 50 slots).</p>
               <div class="gps-box">
                 <button type="button" class="btn-secondary" id="gpsBtn" onclick="verifyGPS()">📍 Verify GPS Location to Unlock Online</button>
                 <div id="gpsStatus" class="status-msg"></div>
@@ -439,7 +439,7 @@
 
     const VENUE_LAT = 10.763216;
     const VENUE_LNG = 106.675506;
-    const MIN_ONLINE_KM = 45;
+    const MIN_ONLINE_KM = 25;
     const MAX_GPS_ACCURACY_M = 2500;
 
     let remainingOnlineSlots = 50;
@@ -490,7 +490,7 @@
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    // 4. Browser GPS verification (Distance >= 45 km AND Accuracy <= 2500 m)
+    // 4. Browser GPS verification (Distance >= 25 km AND Accuracy <= 2500 m)
     function verifyGPS() {
       const statusEl = document.getElementById('gpsStatus');
       const gpsBtn = document.getElementById('gpsBtn');
@@ -529,7 +529,7 @@
             document.querySelector('input[name="attendanceMode"][value="Onsite"]').checked = true;
             syncModeUI();
             statusEl.className = 'status-msg status-err';
-            statusEl.textContent = 'Your current location is ' + distKm.toFixed(1) + ' km from the venue (< 45 km). Online slots are reserved for participants ≥ 45 km away — please register for Onsite attendance.';
+            statusEl.textContent = 'Your current location is ' + distKm.toFixed(1) + ' km from the venue (< 25 km). Online slots are reserved for participants ≥ 25 km away — please register for Onsite attendance.';
             return;
           }
 
@@ -540,7 +540,7 @@
             document.querySelector('input[name="attendanceMode"][value="Onsite"]').checked = true;
             syncModeUI();
             statusEl.className = 'status-msg status-warn';
-            statusEl.textContent = 'Location accuracy is insufficient (±' + Math.round(acc) + ' m > 2,500 m — commonly caused by wired LAN connections or active VPNs). If you are outside Ho Chi Minh City or overseas, please disable VPN, connect to Wi-Fi, or open this link on your phone to unlock Online registration.';
+            statusEl.textContent = 'Location accuracy is insufficient (±' + Math.round(acc) + ' m > 2,500 m — commonly caused by wired LAN connections or active VPNs). If you are located ≥ 25 km from the venue, please disable VPN, connect to Wi-Fi, or open this link on your phone to unlock Online registration.';
             return;
           }
 
@@ -555,7 +555,7 @@
           gpsBtn.disabled = false;
           statusEl.className = 'status-msg status-err';
           if (err.code === 1) {
-            statusEl.textContent = 'Location permission was denied. If you are ≥ 45 km from Ho Chi Minh City, please open this link in Chrome or Safari and allow Location access to unlock Online registration.';
+            statusEl.textContent = 'Location permission was denied. If you are ≥ 25 km from the venue, please open this link in Chrome or Safari and allow Location access to unlock Online registration.';
           } else {
             statusEl.textContent = 'Unable to retrieve GPS signal (' + err.message + '). Please open this page in Chrome or Safari on your phone and try again.';
           }
@@ -675,7 +675,7 @@
           userCoords.accuracy > MAX_GPS_ACCURACY_M)
       ) {
         errBox.className = 'status-msg status-err';
-        errBox.textContent = 'Please verify a valid GPS location (distance ≥ 45 km, accuracy ≤ 2,500 m) before submitting Online registration.';
+        errBox.textContent = 'Please verify a valid GPS location (distance ≥ 25 km, accuracy ≤ 2,500 m) before submitting Online registration.';
         return;
       }
 
