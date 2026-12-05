@@ -3,741 +3,1257 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TERECONET Teacher Education Research Group — Inaugural Meeting Registration</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Teacher Education Research Group — Attendee Check-In</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#1F3864',
+              dark: '#162849',
+              light: '#2D4D85',
+              50: '#EEF2F8',
+              100: '#D9E2F0',
+            },
+            surface: '#F8FAFC',
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root {
-      --navy: #002147;
-      --navy-light: #0d3563;
-      --charcoal: #1f2937;
-      --muted: #4b5563;
-      --border: #d1d5db;
-      --bg: #f3f4f6;
-      --white: #ffffff;
-      --accent-bg: #eef3f8;
-      --ok-bg: #ecfdf5;
-      --ok-border: #10b981;
-      --ok-text: #065f46;
-      --warn-bg: #fffbeb;
-      --warn-border: #f59e0b;
-      --warn-text: #92400e;
-      --err-bg: #fef2f2;
-      --err-border: #ef4444;
-      --err-text: #991b1b;
+    /* Smooth subtle animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 24px 14px 48px;
-      background: var(--bg);
-      color: var(--charcoal);
-      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
     }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--white);
-      border-top: 6px solid var(--navy);
-      border-radius: 8px;
-      box-shadow: 0 4px 20px rgba(0, 33, 71, 0.08);
-      overflow: hidden;
+    @keyframes popIn {
+      0% {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      70% {
+        transform: scale(1.06);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
     }
-    .header {
-      background: var(--navy);
-      color: var(--white);
-      padding: 28px 28px 24px;
-    }
-    .org-tag {
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      opacity: 0.85;
-      margin-bottom: 8px;
-    }
-    .header h1 {
-      font-family: 'Alegreya', Georgia, serif;
-      font-size: 1.85rem;
-      line-height: 1.25;
-      margin: 0 0 6px;
-      font-weight: 700;
-    }
-    .event-subtitle {
-      font-family: 'Alegreya', Georgia, serif;
-      font-style: italic;
-      font-size: 1.25rem;
-      margin: 0 0 12px;
-      opacity: 0.92;
-    }
-    .speaker-line {
-      font-size: 0.95rem;
-      opacity: 0.95;
-      margin: 0;
-    }
-    .content { padding: 26px 28px 32px; }
-    .inapp-banner {
-      display: none;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: var(--warn-text);
-      padding: 14px 16px;
-      border-radius: 6px;
-      margin-bottom: 20px;
-      font-size: 0.9rem;
-    }
-    .info-grid {
-      background: var(--accent-bg);
-      border-left: 4px solid var(--navy);
-      padding: 16px 18px;
-      border-radius: 4px;
-      margin-bottom: 22px;
-      font-size: 0.92rem;
-    }
-    .info-grid h2 {
-      font-family: 'Alegreya', Georgia, serif;
-      color: var(--navy);
-      font-size: 1.2rem;
-      margin: 0 0 8px;
-    }
-    .info-grid ul {
-      margin: 6px 0 12px 18px;
-      padding: 0;
-    }
-    .info-grid ul:last-child { margin-bottom: 0; }
-    .section-title {
-      font-family: 'Alegreya', Georgia, serif;
-      color: var(--navy);
-      font-size: 1.3rem;
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 6px;
-      margin: 24px 0 16px;
-    }
-    .field { margin-bottom: 16px; }
-    label.field-label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.92rem;
-      margin-bottom: 6px;
-      color: var(--charcoal);
-    }
-    .req { color: #dc2626; }
-    input[type="text"],
-    input[type="email"],
-    input[type="tel"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      background: var(--white);
-    }
-    textarea {
-      resize: vertical;
-      min-height: 84px;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--navy);
-      box-shadow: 0 0 0 2px rgba(0, 33, 71, 0.12);
-    }
-    .mode-cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    .mode-card {
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-      position: relative;
-    }
-    .mode-card.active {
-      border-color: var(--navy);
-      background: #f8fafc;
-    }
-    .mode-card.disabled {
-      background: #f9fafb;
-      opacity: 0.78;
-      cursor: not-allowed;
-    }
-    .mode-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-weight: 600;
-    }
-    .mode-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .slot-badge {
-      font-size: 0.78rem;
-      padding: 3px 9px;
-      border-radius: 99px;
-      background: var(--navy);
-      color: var(--white);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .slot-badge.full { background: #991b1b; }
-    .mode-desc {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin: 6px 0 0 26px;
-    }
-    .gps-box {
-      margin-top: 10px;
-      margin-left: 26px;
-    }
-    .btn-secondary {
-      background: var(--white);
-      color: var(--navy);
-      border: 1px solid var(--navy);
-      padding: 7px 13px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border-radius: 5px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .btn-secondary:hover { background: var(--accent-bg); }
-    .btn-secondary:disabled { opacity: 0.55; cursor: not-allowed; }
-    .status-msg {
-      display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 0.86rem;
-    }
-    .status-ok { display: block; background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text); }
-    .status-warn { display: block; background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
-    .status-err { display: block; background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err-text); }
-    .bank-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 16px;
-      font-size: 0.92rem;
-    }
-    .bank-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 5px 0;
-      border-bottom: 1px dashed #e5e7eb;
-      gap: 10px;
-    }
-    .bank-row:last-child { border-bottom: none; }
-    .btn-submit {
-      width: 100%;
-      background: var(--navy);
-      color: var(--white);
-      border: none;
-      padding: 13px 20px;
-      font-size: 1rem;
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-      font-family: inherit;
-      margin-top: 10px;
-    }
-    .btn-submit:hover { background: var(--navy-light); }
-    .btn-submit:disabled { opacity: 0.6; cursor: wait; }
-    .hidden { display: none; }
-    .file-hint { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-    .success-screen {
-      display: none;
-      text-align: center;
-      padding: 36px 20px;
-    }
-    .success-screen h2 {
-      font-family: 'Alegreya', Georgia, serif;
-      color: var(--navy);
-      font-size: 1.7rem;
-      margin-bottom: 10px;
-    }
-    @media (max-width: 540px) {
-      .header, .content { padding: 20px 18px; }
-      .header h1 { font-size: 1.5rem; }
-      .mode-header { flex-wrap: wrap; }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <div class="header">
-      <div class="org-tag">TERECONET • 05/12/2026</div>
-      <h1>TERECONET Teacher Education Research Group</h1>
-      <p class="event-subtitle">Inaugural Meeting</p>
-      <p class="speaker-line"><strong>Facilitated by:</strong> Dr. Tran Thanh Vu</p>
+<body class="bg-surface text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-navy/15 selection:text-navy">
+
+  <!-- Top Navigation / Academic Event Header -->
+  <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <!-- Academic Crest Icon -->
+        <div class="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-navy leading-tight tracking-tight">
+            Teacher Education Research Group
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">
+            Inaugural Meeting &mdash; Attendee Check-In
+          </p>
+        </div>
+      </div>
+
+      <!-- Organizer Dashboard Toggle Button -->
+      <button
+        id="toggleViewBtn"
+        type="button"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-navy-50 hover:text-navy hover:border-navy/25 transition-colors focus:outline-none focus:ring-2 focus:ring-navy/30"
+      >
+        <svg id="toggleViewIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span id="toggleViewLabel">Organizer Dashboard</span>
+      </button>
     </div>
+  </header>
 
-    <div class="content" id="formWrapper">
-      <div class="inapp-banner" id="inAppBanner">
-        <strong>Browser Notice:</strong> You are viewing this form in an in-app browser (Facebook/Messenger/Zalo). If you are located <strong>25 km or more</strong> from the venue and wish to register for <strong>Online (Zoom)</strong> attendance, please tap the <strong>⋯</strong> icon in the corner and select <strong>Open in Browser (Safari / Chrome)</strong> to enable GPS verification.
-        <div style="margin-top:8px;">
-          <button type="button" class="btn-secondary" onclick="copyPageLink()">Copy Form Link</button>
-        </div>
-      </div>
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
 
-      <div class="info-grid">
-        <h2>Event Details</h2>
-        <ul>
-          <li><strong>Time:</strong> 08:30 AM – 11:30 AM, 05/12/2026</li>
-          <li><strong>Venue:</strong> Phương Nam Education, 357 Lê Hồng Phong Street, Vườn Lài Ward, Hồ Chí Minh City (Onsite) &amp; Online via Zoom</li>
-          <li><strong>Online Attendance Policy:</strong> Online participation via Zoom (<strong>limited to 50 slots</strong>) is reserved exclusively for participants located <strong>25 km or more</strong> from the venue (verified via real-time GPS; VPNs are not supported).</li>
-        </ul>
-        <h2>Eligibility &amp; Attendance Fee</h2>
-        <ul>
-          <li><strong>TERECONET Affiliates:</strong> Free of charge (please upload your TERECONET membership confirmation letter).</li>
-          <li><strong>Other Participants:</strong> 50,000 VNĐ (please transfer the fee and upload your payment receipt).</li>
-        </ul>
-        <h2>Notes</h2>
-        <ul>
-          <li>Onsite participants are kindly asked to arrive 15 minutes early to settle in.</li>
-          <li>All registrations (membership proof or payment receipt) will be verified by the organizing team prior to the meeting.</li>
-        </ul>
-      </div>
+    <!-- ========================================================= -->
+    <!-- VIEW 1: ATTENDEE CHECK-IN KIOSK                           -->
+    <!-- ========================================================= -->
+    <section id="checkinView" class="max-w-xl mx-auto">
+      <!-- Primary Check-In Card -->
+      <div class="bg-white rounded-2xl shadow-md shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
+        <!-- Subtle Top Accent Bar -->
+        <div class="h-1.5 bg-gradient-to-r from-navy via-navy-light to-navy"></div>
 
-      <form id="regForm">
-        <div class="section-title">1. Attendance Mode</div>
-        <div class="field">
-          <div class="mode-cards">
-            <label class="mode-card active" id="onsiteCard">
-              <div class="mode-header">
-                <span class="mode-left">
-                  <input type="radio" name="attendanceMode" value="Onsite" checked onchange="syncModeUI()" />
-                  <span>Onsite Attendance (Ho Chi Minh City)</span>
-                </span>
-              </div>
-              <p class="mode-desc">At Phương Nam Education, 357 Lê Hồng Phong Street, Vườn Lài Ward, Hồ Chí Minh City.</p>
-            </label>
-
-            <div class="mode-card disabled" id="onlineCard">
-              <div class="mode-header">
-                <label class="mode-left" style="cursor:inherit;">
-                  <input type="radio" name="attendanceMode" id="onlineRadio" value="Online" disabled onchange="syncModeUI()" />
-                  <span>Online Attendance via Zoom (Distance ≥ 25 km)</span>
-                </label>
-                <span class="slot-badge" id="slotBadge">Checking slots...</span>
-              </div>
-              <p class="mode-desc">Exclusively for participants located ≥ 25 km from the venue (capped at 50 slots).</p>
-              <div class="gps-box">
-                <button type="button" class="btn-secondary" id="gpsBtn" onclick="verifyGPS()">📍 Verify GPS Location to Unlock Online</button>
-                <div id="gpsStatus" class="status-msg"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-title">2. Personal &amp; Research Information</div>
-        <div class="field">
-          <label class="field-label" for="fullName">Full Name <span class="req">*</span></label>
-          <input type="text" id="fullName" required placeholder="e.g., Nguyen Van A" />
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="email">Email Address <span class="req">*</span></label>
-          <input type="email" id="email" required placeholder="example@gmail.com" />
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="phone">Phone Number <span class="req">*</span></label>
-          <input type="tel" id="phone" required placeholder="090xxxxxxx" />
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="affiliation">Affiliation / Institution <span class="req">*</span></label>
-          <input type="text" id="affiliation" required placeholder="University, research institute, or organization..." />
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="role">Participant Category <span class="req">*</span></label>
-          <select id="role" required>
-            <option value="">-- Select your category --</option>
-            <option value="University Lecturer">University Lecturer</option>
-            <option value="Independent Researcher">Independent Researcher</option>
-            <option value="Postgraduate Student (MA / PhD)">Postgraduate Student (MA / PhD)</option>
-            <option value="Undergraduate Student">Undergraduate Student</option>
-            <option value="School / Language Center Teacher">School / Language Center Teacher</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="province">Current Province / City / Country <span class="req">*</span></label>
-          <input type="text" id="province" required placeholder="e.g., Ho Chi Minh City, Da Nang, Hanoi, Singapore..." />
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="researchInterests">Research Interests in Teacher Education <span class="req">*</span></label>
-          <textarea id="researchInterests" required placeholder="Briefly share your key research interests, topics, or questions in language teacher education (e.g., teacher identity, teacher agency, practicum, professional development, AI in teacher education)..."></textarea>
-        </div>
-
-        <div class="section-title">3. Registration Fee &amp; Verification</div>
-        <div class="field">
-          <label class="field-label" for="feeCategory">Fee Category <span class="req">*</span></label>
-          <select id="feeCategory" required onchange="toggleFeeUI()">
-            <option value="">-- Select fee category --</option>
-            <option value="TERECONET Affiliate">TERECONET Affiliate — Free (upload membership confirmation letter)</option>
-            <option value="Other">Other Participants — 50,000 VNĐ (bank transfer required)</option>
-          </select>
-        </div>
-
-        <div class="field hidden" id="eligibilityField">
-          <label class="field-label" for="eligibilityFile">Upload TERECONET Membership Confirmation Letter <span class="req">*</span></label>
-          <input type="file" id="eligibilityFile" accept="image/*,.pdf" />
-          <div class="file-hint">Accepted formats: clear image (JPG, PNG) or PDF (max 5 MB).</div>
-        </div>
-
-        <div class="hidden" id="paymentSection">
-          <div class="bank-card">
-            <div style="font-weight:700; color:var(--navy); margin-bottom:8px;">Bank Transfer Details (50,000 VNĐ)</div>
-            <div class="bank-row"><span>Bank:</span><strong>Sacombank</strong></div>
-            <div class="bank-row">
-              <span>Account Number:</span>
-              <span>
-                <strong id="acctNum">060155585342</strong>
-                <button type="button" class="btn-secondary" style="padding:3px 8px; margin-left:6px; font-size:0.78rem;" onclick="copyAccount()">Copy</button>
+        <div class="p-6 sm:p-8">
+          <!-- STEP 1: Email Lookup Form -->
+          <div id="lookupSection">
+            <div class="mb-6">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-navy-50 text-navy mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-navy"></span>
+                Welcome
               </span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                Sign in to the Inaugural Meeting
+              </h2>
+              <p class="text-sm text-slate-500 mt-1.5">
+                Enter the email address you used to register to verify your details and check in.
+              </p>
             </div>
-            <div class="bank-row"><span>Account Holder:</span><strong>TRẦN THANH VŨ</strong></div>
-            <div class="bank-row"><span>Transfer Memo:</span><span><strong>TERG1226 [Full Name] [Phone]</strong></span></div>
+
+            <form id="emailSearchForm" class="space-y-4" novalidate>
+              <div>
+                <label for="emailInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                  Registered Email Address
+                </label>
+                <div class="relative">
+                  <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <input
+                    id="emailInput"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="e.g., name@university.edu"
+                    class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-base focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy/25 focus:border-navy transition-all"
+                    required
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3.5 px-5 rounded-xl bg-navy hover:bg-navy-dark active:scale-[0.99] text-white font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-navy"
+              >
+                <span>Find Registration</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Inline Result Area (Step 2a, 2b, 2c) -->
+            <div id="resultContainer" class="mt-6 hidden"></div>
           </div>
 
-          <div class="field">
-            <label class="field-label" for="receiptFile">Upload Bank Transfer Receipt <span class="req">*</span></label>
-            <input type="file" id="receiptFile" accept="image/*,.pdf" />
-            <div class="file-hint">Please upload a screenshot of your successful transfer or a PDF receipt (max 5 MB).</div>
+          <!-- STEP 3: Celebratory Check-In Confirmation -->
+          <div id="confirmationSection" class="hidden text-center py-4 animate-fade-up">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 animate-pop">
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900">You're Checked In!</h2>
+            <p class="text-sm text-slate-500 mt-1">Welcome to the Teacher Education Research Group Inaugural Meeting.</p>
+
+            <div class="mt-6 bg-slate-50 border border-slate-200/80 rounded-2xl p-5 text-left space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Attendee</p>
+                  <p id="confirmName" class="text-lg font-bold text-slate-900 mt-0.5"></p>
+                </div>
+                <span id="confirmModeBadge" class="shrink-0"></span>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Affiliation</p>
+                <p id="confirmAffiliation" class="text-sm font-medium text-slate-700 mt-0.5"></p>
+              </div>
+              <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
+                <span>Check-in Time</span>
+                <span id="confirmTime" class="font-semibold text-slate-700"></span>
+              </div>
+            </div>
+
+            <button
+              id="nextAttendeeBtn"
+              type="button"
+              class="mt-6 w-full py-3.5 px-5 rounded-xl bg-navy hover:bg-navy-dark text-white font-semibold text-base shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-navy"
+            >
+              Check in another attendee
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Kiosk Footer Hint -->
+      <p class="text-center text-xs text-slate-400 mt-5">
+        Need assistance? Please speak with a member of the organizing team at the registration desk.
+      </p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: ORGANIZER DASHBOARD                               -->
+    <!-- ========================================================= -->
+    <section id="organizerView" class="hidden space-y-6 animate-fade-up">
+      <!-- Cloud / Local Mode Status Banner -->
+      <div id="cloudStatusBanner" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 border text-sm">
+        <!-- Populated dynamically based on isCloudConfigured() -->
+      </div>
+
+      <!-- Summary Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Total Registered -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Registered</p>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="statTotal" class="text-3xl font-bold text-navy">87</span>
+            <span class="text-xs font-medium text-slate-500">Attendees</span>
           </div>
         </div>
 
-        <div id="submitError" class="status-msg"></div>
-        <button type="submit" class="btn-submit" id="submitBtn">Submit Registration</button>
-      </form>
-    </div>
+        <!-- Checked In -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Checked In</p>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="statCheckedIn" class="text-3xl font-bold text-emerald-600">0</span>
+            <span id="statCheckedInPct" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">0%</span>
+          </div>
+        </div>
 
-    <div class="content success-screen" id="successScreen">
-      <h2>Registration Successful!</h2>
-      <p id="successDetail"></p>
-      <p style="color:var(--muted); font-size:0.92rem;">The TERECONET organizing team will verify your submission and send a confirmation email (along with the Zoom link for Online participants) prior to the meeting.</p>
+        <!-- Onsite Checked In -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Onsite Checked In</p>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="statOnsite" class="text-3xl font-bold text-slate-800">0 <span class="text-base font-medium text-slate-400">/ 53</span></span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Onsite</span>
+          </div>
+        </div>
+
+        <!-- Online Checked In -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Online Checked In</p>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="statOnline" class="text-3xl font-bold text-slate-800">0 <span class="text-base font-medium text-slate-400">/ 34</span></span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">Online</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls & Table Card -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <!-- Toolbar -->
+        <div class="p-4 sm:p-5 border-b border-slate-200/80 flex flex-col gap-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- Search Input -->
+            <div class="relative flex-1 min-w-[220px]">
+              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+              <input
+                id="dashSearchInput"
+                type="text"
+                placeholder="Search name, email, or affiliation..."
+                class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-navy/25 focus:border-navy"
+              />
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                id="syncNowBtn"
+                type="button"
+                class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-sm font-semibold transition-colors"
+              >
+                <svg id="syncNowIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span id="syncNowLabel">Sync Now</span>
+              </button>
+
+              <button
+                id="exportCsvBtn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy hover:bg-navy-dark text-white text-sm font-semibold shadow-sm transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Export CSV</span>
+              </button>
+
+              <button
+                id="openResetModalBtn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-semibold transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span>Reset Local Cache</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Pill Buttons -->
+          <div id="filterButtons" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-filter="all" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-navy text-white">All</button>
+            <button type="button" data-filter="checked" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200">Checked In</button>
+            <button type="button" data-filter="unchecked" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200">Not Checked In</button>
+            <button type="button" data-filter="Onsite" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200">Onsite</button>
+            <button type="button" data-filter="Online" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200">Online</button>
+          </div>
+        </div>
+
+        <!-- Table Wrapper -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4 w-12">#</th>
+                <th class="py-3 px-4">Attendee</th>
+                <th class="py-3 px-4">Affiliation</th>
+                <th class="py-3 px-4">Mode</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="attendeeTableBody" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State for Table -->
+        <div id="tableEmptyState" class="hidden py-12 text-center text-slate-500 text-sm">
+          No attendees match your current search or filter criteria.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (Replaces window.confirm) -->
+  <div
+    id="resetModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resetModalTitle"
+  >
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-fade-up">
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 id="resetModalTitle" class="text-lg font-bold text-slate-900">Reset Local Cache?</h3>
+          <p class="text-sm text-slate-500 mt-1">
+            This will clear all locally cached check-in timestamps from this browser. If connected to Google Sheets, you can click "Sync Now" to reload live records from the sheet.
+          </p>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button
+          id="cancelResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors"
+        >
+          Cancel
+        </button>
+        <button
+          id="confirmResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition-colors"
+        >
+          Yes, Reset Cache
+        </button>
+      </div>
     </div>
   </div>
 
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg animate-fade-up"
+    role="status"
+    aria-live="polite"
+  >
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Application Script -->
   <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyRIYBHoNy2pNxb8r-THTPc-uGYaVuKuA5iPS1QoyLscJrFUJj-aJkgX96iC0Ywq0MkBQ/exec';
+    // =========================================================================
+    // GOOGLE APPS SCRIPT CONFIGURATION
+    // Paste your deployed Google Apps Script Web App URL below to sync live
+    // check-ins with Google Sheets. Leave as-is for offline/local kiosk mode.
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLPQbYCnTo9Miq5MV66ghOQVomLM4uLXafnIfMZ-UlOOiaaYk8dv9-VSux_RMWw2AQ/exec";
 
-    const VENUE_LAT = 10.763216;
-    const VENUE_LNG = 106.675506;
-    const MIN_ONLINE_KM = 25;
-    const MAX_GPS_ACCURACY_M = 2500;
+    function isCloudConfigured() {
+      return typeof SCRIPT_URL === "string" && SCRIPT_URL.startsWith("https://script.google.com/");
+    }
 
-    let remainingOnlineSlots = 50;
-    let userCoords = null;
+    (() => {
+      // =========================================================================
+      // 1. COMPLETE ATTENDEE DATASET (87 Registered Attendees)
+      // =========================================================================
+      const ATTENDEES = [
+        {"id":1,"name":"Thanh Nhan Nguyen","affiliation":"Dainam University","email":"thanhnhan.sjd@gmail.com","mode":"Online"},
+        {"id":2,"name":"Viet-Anh Hoang-Dinh","affiliation":"University of Languages and International Studies","email":"hoangdinhvietanh@gmail.com","mode":"Online"},
+        {"id":3,"name":"Nguyen Thanh Huyen","affiliation":"Taiwan Tech","email":"nguyenthanhhuyen0606@gmail.com","mode":"Online"},
+        {"id":4,"name":"Nguyen Thu Nguyet","affiliation":"Central Queensland University","email":"12300923@cqumail.com","mode":"Online"},
+        {"id":5,"name":"Dao Bui Dieu Minh","affiliation":"Hanoi University","email":"graceminhdao@gmail.com","mode":"Online"},
+        {"id":6,"name":"Đặng Thanh Danh","affiliation":"Peace International School","email":"thanhdanh0602@gmail.com","mode":"Online"},
+        {"id":7,"name":"Huỳnh Hửu Khoa","affiliation":"Peace International School","email":"huynhhuukhoa2023@gmail.com","mode":"Online"},
+        {"id":8,"name":"Dao Ngoc Bich","affiliation":"FPT University","email":"bichdaongoc214.ulis@gmail.com","mode":"Online"},
+        {"id":9,"name":"CHANDRAHAS RATHOD","affiliation":"Independent ESL Teacher","email":"chandrahas.rathod@gmail.com","mode":"Online"},
+        {"id":10,"name":"Nguyen Cuong","affiliation":"Taiwan Tech","email":"nguyenhuycuong1105@gmail.com","mode":"Online"},
+        {"id":11,"name":"Huy Ngô","affiliation":"NTNU (National Taiwan Normal University)","email":"ngohuytma@gmail.com","mode":"Online"},
+        {"id":12,"name":"Pham Thi My Phung","affiliation":"Freelance","email":"myphung231@gmail.com","mode":"Online"},
+        {"id":13,"name":"Nguyễn Thị Thanh Vân","affiliation":"Ha Noi University of Education","email":"thanhvan0713@gmail.com","mode":"Online"},
+        {"id":14,"name":"Nguyễn Thị Kiều Trinh","affiliation":"University of Languages and International Studies","email":"kieutrinh99hnue@gmail.com","mode":"Online"},
+        {"id":15,"name":"Nguyen Hoang Nhi","affiliation":"Quy Nhon University","email":"hoangnhinguyen1011@gmail.com","mode":"Online"},
+        {"id":16,"name":"Bui Thi Thanh Huyen","affiliation":"Ton Duc Thang University","email":"thhuyenn1602@gmail.com","mode":"Online"},
+        {"id":17,"name":"Tran Nhat Trong","affiliation":"Foreign Trade University","email":"tranhatrong@gmail.com","mode":"Online"},
+        {"id":18,"name":"Trần Nhật Linh Chi","affiliation":"Hoa Sen University","email":"trannhatlinhchi1305@gmail.com","mode":"Online"},
+        {"id":19,"name":"Nguyễn Thiên Ngọc","affiliation":"Ho Chi Minh City University of Education","email":"ntngoc1482007@gmail.com","mode":"Online"},
+        {"id":20,"name":"Dinh Thi Ngoc Bich","affiliation":"Ielts Ngoc Bich","email":"dtnbich2012@gmail.com","mode":"Online"},
+        {"id":21,"name":"TÔ NGỌC TIỂU LINH","affiliation":"Freelance","email":"tieulinhto.2112@gmail.com","mode":"Online"},
+        {"id":22,"name":"Nguyễn Thị Uyên Phương","affiliation":"Yersin University of Da Lat","email":"ngphuonguyen05@gmail.com","mode":"Online"},
+        {"id":23,"name":"Trịnh Ngọc Anh","affiliation":"Lecturer - University of Languages and International Studies, Vietnam National University","email":"trinhngocanheducation@gmail.com","mode":"Online"},
+        {"id":24,"name":"Minh Thư","affiliation":"Thai Nguyen University of Education","email":"mthunguyen0619@gmail.com","mode":"Online"},
+        {"id":25,"name":"Ha Hong Ngoc","affiliation":"University of Science and Education - The University of Danang","email":"hhngocc@gmail.com","mode":"Online"},
+        {"id":26,"name":"Phạm Mai Phương","affiliation":"Le Khiet High School for the gifted","email":"maiphuonglekhiet@gmail.com","mode":"Online"},
+        {"id":27,"name":"Tran Ngo Hanh Thao","affiliation":"University of Pannonia","email":"hanhthaodn2103@gmail.com","mode":"Online"},
+        {"id":28,"name":"Dang Thi Nguyen","affiliation":"Vinh University","email":"dangnguyen29@gmail.com","mode":"Online"},
+        {"id":29,"name":"Lò Thị Ngọc Anh","affiliation":"Rikkei Education","email":"anhlo.work@gmail.com","mode":"Online"},
+        {"id":30,"name":"Do Bich Hong Ngoc","affiliation":"FPT Polytechnic","email":"dobichhongngoc@gmail.com","mode":"Online"},
+        {"id":31,"name":"Dinh To Uyen","affiliation":"Freelance","email":"uyendinh0204@gmail.com","mode":"Online"},
+        {"id":32,"name":"Huỳnh kim hiền","affiliation":"Yersin university","email":"huynhhien.hk@gmail.com","mode":"Online"},
+        {"id":33,"name":"TRAN KHANH LINH","affiliation":"Universiti Sains Malaysia","email":"khanhlinhtran1104@gmail.com","mode":"Online"},
+        {"id":34,"name":"Pham Dieu Tien","affiliation":"University of Economics - the University of Da Nang","email":"tiendtp.6200@gmail.com","mode":"Online"},
+        {"id":35,"name":"Dang Nguyen Ngan Ha","affiliation":"KTDC Center","email":"dangnguyennganha1910@gmail.com","mode":"Onsite"},
+        {"id":36,"name":"Lê Thị Thuý An","affiliation":"Weset English Center","email":"thuyannn2310@gmail.com","mode":"Onsite"},
+        {"id":37,"name":"Tran Nguyen Quynh Nhu","affiliation":"Ho Chi Minh City University of Technology (HCMUT)","email":"nhu.nqtran7@gmail.com","mode":"Onsite"},
+        {"id":38,"name":"Khoa Do","affiliation":"University of Warwick","email":"dokhoa060194@gmail.com","mode":"Onsite"},
+        {"id":39,"name":"Nguyễn Thị Thanh Hà","affiliation":"The National College of Education HCMC","email":"ha.nguyenthithanh2019@gmail.com","mode":"Onsite"},
+        {"id":40,"name":"Phan Minh Thuận","affiliation":"Independent researcher","email":"phanminhthuan2504@gmail.com","mode":"Onsite"},
+        {"id":41,"name":"Trương Vĩnh Xuân","affiliation":"AUM","email":"vinhxuan63@gmail.com","mode":"Onsite"},
+        {"id":42,"name":"Trương Triệu Vỹ","affiliation":"","email":"truongtrieuvy.work@gmail.com","mode":"Onsite"},
+        {"id":43,"name":"Dinh Hoai Nhi","affiliation":"Freelance teacher","email":"nhidh712@gmail.com","mode":"Onsite"},
+        {"id":44,"name":"Pham Que Anh","affiliation":"Van Lang University","email":"phamqueanh201@gmail.com","mode":"Onsite"},
+        {"id":45,"name":"Tran Thi Mai","affiliation":"Van Lang University","email":"maitran.graphicdesign@gmail.com","mode":"Onsite"},
+        {"id":46,"name":"Than Thi Ngoc Anh","affiliation":"University of Social Sciences and Humanities","email":"thanngocanh2011@gmail.com","mode":"Onsite"},
+        {"id":47,"name":"Lương Khải Siêu","affiliation":"Ho Chi Minh Open University","email":"luongkhaisieu97@gmail.com","mode":"Onsite"},
+        {"id":48,"name":"Nguyễn Ngọc Trung","affiliation":"The Yeast Education Company","email":"nguyentrung.vusg@gmail.com","mode":"Onsite"},
+        {"id":49,"name":"Lê Huỳnh Hà Vân (Mây)","affiliation":"Đại Học Văn Lang","email":"havan235@gmail.com","mode":"Onsite"},
+        {"id":50,"name":"Nguyễn Thị Hương Mến","affiliation":"Tereconet","email":"huongmen.teaching@gmail.com","mode":"Onsite"},
+        {"id":51,"name":"Phạm Mạnh Trí","affiliation":"Global South Collective","email":"tripham.230901@gmail.com","mode":"Onsite"},
+        {"id":52,"name":"Trần Mai Thi","affiliation":"University of St. Andrews","email":"thi.mt.97@gmail.com","mode":"Onsite"},
+        {"id":53,"name":"Thái Kha Trân","affiliation":"Đại học Văn Hiến","email":"tranhelice963@gmail.com","mode":"Onsite"},
+        {"id":54,"name":"Huynh Thi Hau","affiliation":"Hochiminh City Open University","email":"jennyhuynh2311993@gmail.com","mode":"Onsite"},
+        {"id":55,"name":"Nguyễn Thảo Như","affiliation":"Freelance","email":"nguyentnhu519@gmail.com","mode":"Onsite"},
+        {"id":56,"name":"Nguyễn Văn Trường","affiliation":"Ton Duc Thang University","email":"nguyenvantruong150901@gmail.com","mode":"Onsite"},
+        {"id":57,"name":"Phan Nguyen Khanh Duy","affiliation":"English Center","email":"phannguyenkhanhduy2408@gmail.com","mode":"Onsite"},
+        {"id":58,"name":"Cao Thị Xuân Tú","affiliation":"Vietnam Aviation Academy","email":"tucao2605@gmail.com","mode":"Onsite"},
+        {"id":59,"name":"Vũ Phương Hồng Ngọc","affiliation":"Foreign Trade University","email":"vuphuonghongngoc@gmail.com","mode":"Onsite"},
+        {"id":60,"name":"Nguyễn Phạm Huỳnh Phước Bình","affiliation":"Ho Chi Minh University of Banking","email":"pbinh1306@gmail.com","mode":"Onsite"},
+        {"id":61,"name":"Nguyen Mai Huong","affiliation":"Dallia","email":"huong250103@gmail.com","mode":"Onsite"},
+        {"id":62,"name":"Võ Nghĩa","affiliation":"TERECONET","email":"nghiavotrong2104@gmail.com","mode":"Onsite"},
+        {"id":63,"name":"Trần Hồng Liên","affiliation":"The New Era","email":"tranhonglien0509@gmail.com","mode":"Onsite"},
+        {"id":64,"name":"Do Thu Trang","affiliation":"Sedbergh School Vietnam","email":"trangdo.esl@gmail.com","mode":"Onsite"},
+        {"id":65,"name":"Trần Trương Thị Ngọc","affiliation":"Ho Chi Minh city University of Education","email":"trantruongthingoc2016@gmail.com","mode":"Onsite"},
+        {"id":66,"name":"Mã Văn Quí","affiliation":"Ho Chi Minh University of Banking","email":"mavanquitpbl2016@gmail.com","mode":"Onsite"},
+        {"id":67,"name":"Từ Văn Năm","affiliation":"Hochiminh University of Banking","email":"tuvannam288@gmail.com","mode":"Onsite"},
+        {"id":68,"name":"Lý Nhã Yến","affiliation":"Horizon Media & Education","email":"9lynhayen@gmail.com","mode":"Onsite"},
+        {"id":69,"name":"Nguyễn Trọng Kha","affiliation":"VUS","email":"khanguyen95@gmail.com","mode":"Onsite"},
+        {"id":70,"name":"Nguyễn Thảo Anh","affiliation":"yola","email":"atn112889@gmail.com","mode":"Onsite"},
+        {"id":71,"name":"Nguyễn Vũ Uyên Chi","affiliation":"Việt Anh K-12","email":"nguyenvuuyenchi128@gmail.com","mode":"Onsite"},
+        {"id":72,"name":"Lương Hữu Nam","affiliation":"Ho Chi Minh University of Transport","email":"luongnam0413@gmail.com","mode":"Onsite"},
+        {"id":73,"name":"Nguyễn Minh Quang","affiliation":"Academy of Public Adminstration and Governance - Ho Chi Minh City Campus","email":"nguyenminhquang020@gmail.com","mode":"Onsite"},
+        {"id":74,"name":"Nguyễn Hồ Ngọc Anh","affiliation":"Ho Chi Minh City Open University","email":"ngocanh.work2022@gmail.com","mode":"Onsite"},
+        {"id":75,"name":"Nguyễn Thị Minh Duyên","affiliation":"Van Lang university","email":"minhduyen1807@gmail.com","mode":"Onsite"},
+        {"id":76,"name":"Trần Kim Duyên","affiliation":"English center","email":"tkduyen99@gmail.com","mode":"Onsite"},
+        {"id":77,"name":"Thai Thi Ngoc Linh","affiliation":"ATY school","email":"linhthai.201101@gmail.com","mode":"Onsite"},
+        {"id":78,"name":"Nguyen Viet Anh","affiliation":"Freelance","email":"nguyenvietanh10a2nh1@gmail.com","mode":"Onsite"},
+        {"id":79,"name":"Trịnh Anh Thư","affiliation":"University of foreign languages and information technology","email":"trinhthu1603@gmail.com","mode":"Onsite"},
+        {"id":80,"name":"Nguyễn Huỳnh Khánh Vy","affiliation":"Ly Tu Trong College","email":"nguyenhuynhkhanhvy@lttc.edu.vn","mode":"Onsite"},
+        {"id":81,"name":"Nguyễn Thị Hoa","affiliation":"HCM City Open University","email":"nguyenhoahvnh92@gmail.com","mode":"Onsite"},
+        {"id":82,"name":"Nguyễn Diệp Chi","affiliation":"Dang Van Bat Primary School","email":"nguyenhoahvnh92@gmail.com","mode":"Onsite"},
+        {"id":83,"name":"Lê Thị Mỹ Duyên","affiliation":"Nong Lam University HCMC","email":"duyen.lethimy@hcmuaf.edu.vn","mode":"Onsite"},
+        {"id":84,"name":"Trần Trường Hải","affiliation":"Hoa Sen University","email":"trantruonghai4566@gmail.com","mode":"Onsite"},
+        {"id":85,"name":"Pham Khac Thoi","affiliation":"Ho Chi Minh Banking University","email":"thoipk@hub.edu.vn","mode":"Onsite"},
+        {"id":86,"name":"Nguyen Khanh Linh","affiliation":"Industrial University of HCMC","email":"khanhlinhtesol@gmail.com","mode":"Onsite"},
+        {"id":87,"name":"Nguyễn Phương Thảo","affiliation":"HUTECH","email":"np.thao@hutech.edu.vn","mode":"Onsite"}
+      ];
 
-    // 1. Detect Facebook / Messenger / Zalo in-app browsers
-    (function detectInAppBrowser() {
-      const ua = navigator.userAgent || navigator.vendor || '';
-      if (/FBAN|FBAV|FB_IAB|Messenger|Instagram|Zalo|Line/i.test(ua)) {
-        document.getElementById('inAppBanner').style.display = 'block';
-      }
-    })();
+      const STORAGE_KEY = 'terg_inaugural_checkins_v1';
 
-    // 2. Fetch live remaining Online slots on page load
-    async function fetchOnlineSlots() {
-      const badge = document.getElementById('slotBadge');
-      const gpsBtn = document.getElementById('gpsBtn');
-      try {
-        const res = await fetch(SCRIPT_URL, { method: 'GET', redirect: 'follow' });
-        const data = await res.json();
-        if (data.ok) {
-          remainingOnlineSlots = data.remainingOnline;
-          if (remainingOnlineSlots <= 0) {
-            badge.textContent = 'Full (50/50)';
-            badge.classList.add('full');
-            gpsBtn.disabled = true;
-            gpsBtn.textContent = 'Online Slots Full';
-          } else {
-            badge.textContent = remainingOnlineSlots + '/' + data.maxOnline + ' slots left';
-          }
+      // =========================================================================
+      // 2. STATE & PERSISTENCE
+      // =========================================================================
+      let checkIns = loadCheckIns();
+      let isOrganizerView = false;
+      let selectedAttendeeId = null;
+      let activeFilter = 'all';
+      let lastSyncedAt = null;
+      let isSyncing = false;
+      let toastTimer = null;
+
+      function loadCheckIns() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (err) {
+          console.error('Failed to read check-ins from localStorage:', err);
+          return {};
         }
-      } catch (e) {
-        badge.textContent = 'Limited to 50 slots';
-      }
-    }
-    fetchOnlineSlots();
-
-    // 3. Haversine distance formula (km)
-    function calcDistanceKm(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const toRad = d => (d * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a =
-        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-        Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-
-    // 4. Browser GPS verification (Distance >= 25 km AND Accuracy <= 2500 m)
-    function verifyGPS() {
-      const statusEl = document.getElementById('gpsStatus');
-      const gpsBtn = document.getElementById('gpsBtn');
-      const onlineRadio = document.getElementById('onlineRadio');
-      const onlineCard = document.getElementById('onlineCard');
-
-      if (remainingOnlineSlots <= 0) {
-        statusEl.className = 'status-msg status-err';
-        statusEl.textContent = 'Sorry, all 50 Online slots have been filled.';
-        return;
       }
 
-      if (!navigator.geolocation) {
-        statusEl.className = 'status-msg status-err';
-        statusEl.textContent = 'This browser does not support GPS geolocation. Please open this page in Safari or Chrome.';
-        return;
-      }
-
-      gpsBtn.disabled = true;
-      statusEl.className = 'status-msg status-warn';
-      statusEl.textContent = 'Checking GPS signal... Please select "Allow" when prompted by your browser.';
-
-      navigator.geolocation.getCurrentPosition(
-        function(pos) {
-          gpsBtn.disabled = false;
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-          const acc = pos.coords.accuracy;
-          const distKm = calcDistanceKm(VENUE_LAT, VENUE_LNG, lat, lng);
-          userCoords = { lat: lat, lng: lng, accuracy: acc, distKm: distKm };
-
-          if (distKm < MIN_ONLINE_KM) {
-            onlineRadio.disabled = true;
-            onlineRadio.checked = false;
-            onlineCard.classList.add('disabled');
-            document.querySelector('input[name="attendanceMode"][value="Onsite"]').checked = true;
-            syncModeUI();
-            statusEl.className = 'status-msg status-err';
-            statusEl.textContent = 'Your current location is ' + distKm.toFixed(1) + ' km from the venue (< 25 km). Online slots are reserved for participants ≥ 25 km away — please register for Onsite attendance.';
-            return;
-          }
-
-          if (!Number.isFinite(acc) || acc <= 0 || acc > MAX_GPS_ACCURACY_M) {
-            onlineRadio.disabled = true;
-            onlineRadio.checked = false;
-            onlineCard.classList.add('disabled');
-            document.querySelector('input[name="attendanceMode"][value="Onsite"]').checked = true;
-            syncModeUI();
-            statusEl.className = 'status-msg status-warn';
-            statusEl.textContent = 'Location accuracy is insufficient (±' + Math.round(acc) + ' m > 2,500 m — commonly caused by wired LAN connections or active VPNs). If you are located ≥ 25 km from the venue, please disable VPN, connect to Wi-Fi, or open this link on your phone to unlock Online registration.';
-            return;
-          }
-
-          onlineRadio.disabled = false;
-          onlineRadio.checked = true;
-          onlineCard.classList.remove('disabled');
-          syncModeUI();
-          statusEl.className = 'status-msg status-ok';
-          statusEl.textContent = 'Verified: ' + distKm.toFixed(1) + ' km from venue (GPS accuracy ±' + Math.round(acc) + ' m). Online registration unlocked!';
-        },
-        function(err) {
-          gpsBtn.disabled = false;
-          statusEl.className = 'status-msg status-err';
-          if (err.code === 1) {
-            statusEl.textContent = 'Location permission was denied. If you are ≥ 25 km from the venue, please open this link in Chrome or Safari and allow Location access to unlock Online registration.';
-          } else {
-            statusEl.textContent = 'Unable to retrieve GPS signal (' + err.message + '). Please open this page in Chrome or Safari on your phone and try again.';
-          }
-        },
-        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-      );
-    }
-
-    function syncModeUI() {
-      const selected = document.querySelector('input[name="attendanceMode"]:checked').value;
-      document.getElementById('onsiteCard').classList.toggle('active', selected === 'Onsite');
-      document.getElementById('onlineCard').classList.toggle('active', selected === 'Online');
-    }
-
-    function toggleFeeUI() {
-      const cat = document.getElementById('feeCategory').value;
-      const eligBox = document.getElementById('eligibilityField');
-      const eligInput = document.getElementById('eligibilityFile');
-      const paySection = document.getElementById('paymentSection');
-      const recInput = document.getElementById('receiptFile');
-
-      if (cat === 'TERECONET Affiliate') {
-        eligBox.classList.remove('hidden');
-        eligInput.required = true;
-        paySection.classList.add('hidden');
-        recInput.required = false;
-        recInput.value = '';
-      } else if (cat === 'Other') {
-        eligBox.classList.add('hidden');
-        eligInput.required = false;
-        eligInput.value = '';
-        paySection.classList.remove('hidden');
-        recInput.required = true;
-      } else {
-        eligBox.classList.add('hidden');
-        eligInput.required = false;
-        eligInput.value = '';
-        paySection.classList.add('hidden');
-        recInput.required = false;
-        recInput.value = '';
-      }
-    }
-
-    function copyAccount() {
-      navigator.clipboard.writeText('060155585342');
-      alert('Copied Sacombank account number: 060155585342');
-    }
-
-    function copyPageLink() {
-      navigator.clipboard.writeText(window.location.href);
-      alert('Link copied! Please open Safari or Chrome and paste it into the address bar.');
-    }
-
-    // 5. Light client-side image compression for fast mobile uploads
-    function prepareFilePayload(file) {
-      return new Promise((resolve, reject) => {
-        if (!file) return resolve(null);
-        if (file.size > 6 * 1024 * 1024) {
-          return reject(new Error('File "' + file.name + '" exceeds 6 MB. Please choose a smaller file.'));
+      function saveCheckIns() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(checkIns));
+        } catch (err) {
+          console.error('Failed to save check-ins to localStorage:', err);
         }
-        if (file.type.startsWith('image/') && file.size > 700 * 1024) {
-          const reader = new FileReader();
-          reader.onload = e => {
-            const img = new Image();
-            img.onload = () => {
-              const maxDim = 1600;
-              let w = img.width, h = img.height;
-              if (w > maxDim || h > maxDim) {
-                if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+      }
+
+      // =========================================================================
+      // 3. DOM ELEMENTS
+      // =========================================================================
+      const checkinView = document.getElementById('checkinView');
+      const organizerView = document.getElementById('organizerView');
+      const toggleViewBtn = document.getElementById('toggleViewBtn');
+      const toggleViewLabel = document.getElementById('toggleViewLabel');
+
+      const lookupSection = document.getElementById('lookupSection');
+      const confirmationSection = document.getElementById('confirmationSection');
+      const emailSearchForm = document.getElementById('emailSearchForm');
+      const emailInput = document.getElementById('emailInput');
+      const resultContainer = document.getElementById('resultContainer');
+
+      const confirmName = document.getElementById('confirmName');
+      const confirmAffiliation = document.getElementById('confirmAffiliation');
+      const confirmModeBadge = document.getElementById('confirmModeBadge');
+      const confirmTime = document.getElementById('confirmTime');
+      const nextAttendeeBtn = document.getElementById('nextAttendeeBtn');
+
+      const statTotal = document.getElementById('statTotal');
+      const statCheckedIn = document.getElementById('statCheckedIn');
+      const statCheckedInPct = document.getElementById('statCheckedInPct');
+      const statOnsite = document.getElementById('statOnsite');
+      const statOnline = document.getElementById('statOnline');
+
+      const cloudStatusBanner = document.getElementById('cloudStatusBanner');
+      const dashSearchInput = document.getElementById('dashSearchInput');
+      const filterButtons = document.getElementById('filterButtons');
+      const syncNowBtn = document.getElementById('syncNowBtn');
+      const syncNowIcon = document.getElementById('syncNowIcon');
+      const syncNowLabel = document.getElementById('syncNowLabel');
+      const attendeeTableBody = document.getElementById('attendeeTableBody');
+      const tableEmptyState = document.getElementById('tableEmptyState');
+
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+      const openResetModalBtn = document.getElementById('openResetModalBtn');
+      const resetModal = document.getElementById('resetModal');
+      const cancelResetBtn = document.getElementById('cancelResetBtn');
+      const confirmResetBtn = document.getElementById('confirmResetBtn');
+
+      const toastEl = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+
+      // =========================================================================
+      // 4B. CLOUD SYNC API (GOOGLE APPS SCRIPT)
+      // =========================================================================
+      async function postToSheet(payload) {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) {
+          throw new Error(`Server responded with status ${response.status}`);
+        }
+        const data = await response.json();
+        if (data.status === 'error') {
+          throw new Error(data.message || 'Backend error');
+        }
+        return data;
+      }
+
+      async function syncFromSheet(silent = false) {
+        if (!isCloudConfigured() || isSyncing) return;
+        isSyncing = true;
+        if (syncNowIcon) syncNowIcon.classList.add('animate-spin');
+        if (syncNowLabel) syncNowLabel.textContent = 'Syncing...';
+
+        try {
+          const response = await fetch(SCRIPT_URL, { method: 'GET' });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+
+          if (data && data.status === 'ok' && Array.isArray(data.checkins)) {
+            const freshMap = {};
+            data.checkins.forEach((row) => {
+              const id = Number(row.id);
+              if (id && row.timestamp) {
+                freshMap[id] = row.timestamp;
               }
-              const canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-              const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-              resolve({
-                name: file.name.replace(/\.[^.]+$/, '') + '.jpg',
-                mimeType: 'image/jpeg',
-                base64: dataUrl.split(',')[1]
-              });
-            };
-            img.onerror = () => reject(new Error('Unable to read image file.'));
-            img.src = e.target.result;
-          };
-          reader.readAsDataURL(file);
-        } else {
-          const reader = new FileReader();
-          reader.onload = e => {
-            resolve({
-              name: file.name,
-              mimeType: file.type || 'application/octet-stream',
-              base64: e.target.result.split(',')[1]
             });
-          };
-          reader.onerror = () => reject(new Error('Unable to read attached file.'));
-          reader.readAsDataURL(file);
+            checkIns = freshMap;
+            saveCheckIns();
+            lastSyncedAt = new Date().toISOString();
+            if (isOrganizerView) renderDashboard();
+            if (!silent) showToast(`Synced ${Object.keys(checkIns).length} check-ins from Google Sheets.`);
+          }
+        } catch (err) {
+          console.error('Failed to sync from Google Sheets:', err);
+          if (!silent) showToast('Could not sync from Google Sheets. Please check your connection.');
+        } finally {
+          isSyncing = false;
+          if (syncNowIcon) syncNowIcon.classList.remove('animate-spin');
+          if (syncNowLabel) syncNowLabel.textContent = 'Sync Now';
+          if (isOrganizerView) renderCloudStatusBanner();
+        }
+      }
+
+      // =========================================================================
+      // 5. CHECK-IN FLOW LOGIC
+      // =========================================================================
+      function handleEmailSearch(e) {
+        e.preventDefault();
+        const query = emailInput.value.trim().toLowerCase();
+        selectedAttendeeId = null;
+
+        if (!query) {
+          renderNoMatch('Please enter your registered email address.');
+          return;
+        }
+
+        const matches = ATTENDEES.filter(
+          (a) => a.email.trim().toLowerCase() === query
+        );
+
+        if (matches.length === 0) {
+          renderNoMatch(
+            `We couldn't find a registration for <strong>${escapeHtml(emailInput.value.trim())}</strong>. Please check for typos or visit the registration desk for assistance.`
+          );
+        } else if (matches.length === 1) {
+          renderSingleMatch(matches[0]);
+        } else {
+          renderMultipleMatches(matches);
+        }
+      }
+
+      function renderNoMatch(messageHtml) {
+        resultContainer.classList.remove('hidden');
+        resultContainer.innerHTML = `
+          <div class="rounded-2xl bg-amber-50 border border-amber-200/80 p-4 flex items-start gap-3 animate-fade-up" role="alert">
+            <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <div class="text-sm text-amber-900 leading-relaxed">
+              <p class="font-semibold">Registration Not Found</p>
+              <p class="mt-0.5 text-amber-800">${messageHtml}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSingleMatch(attendee) {
+        const checkedTime = checkIns[attendee.id];
+        resultContainer.classList.remove('hidden');
+
+        resultContainer.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-4 animate-fade-up">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Registration Found</p>
+                <h3 class="text-xl font-bold text-slate-900 mt-0.5">${escapeHtml(attendee.name)}</h3>
+              </div>
+              <div class="shrink-0">${getModeBadgeHtml(attendee.mode)}</div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5 text-sm border-t border-slate-200/80 pt-3.5">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Affiliation</span>
+                <span class="text-slate-700 font-medium">${getAffiliationHtml(attendee.affiliation)}</span>
+              </div>
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Email</span>
+                <span class="text-slate-600 break-all">${escapeHtml(attendee.email)}</span>
+              </div>
+            </div>
+
+            ${
+              checkedTime
+                ? `
+                  <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 text-emerald-800">
+                      <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <div>
+                        <p class="text-sm font-bold">Already Checked In</p>
+                        <p class="text-xs text-emerald-700">${formatTimestamp(checkedTime)}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    id="clearSearchBtn"
+                    class="w-full py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors"
+                  >
+                    Check In Another Attendee
+                  </button>
+                `
+                : `
+                  <button
+                    type="button"
+                    id="confirmSingleCheckInBtn"
+                    class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-600 disabled:opacity-70 disabled:cursor-wait"
+                  >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Confirm Check-in</span>
+                  </button>
+                  <div id="checkinErrorBox" class="hidden"></div>
+                `
+            }
+          </div>
+        `;
+
+        if (checkedTime) {
+          document.getElementById('clearSearchBtn').addEventListener('click', resetKioskForm);
+        } else {
+          const btn = document.getElementById('confirmSingleCheckInBtn');
+          btn.addEventListener('click', () => performCheckIn(attendee, btn));
+        }
+      }
+
+      function renderMultipleMatches(matches) {
+        resultContainer.classList.remove('hidden');
+
+        const cardsHtml = matches
+          .map((attendee) => {
+            const checkedTime = checkIns[attendee.id];
+            const isSelected = selectedAttendeeId === attendee.id;
+
+            return `
+              <button
+                type="button"
+                data-attendee-id="${attendee.id}"
+                class="multi-select-card w-full text-left rounded-xl p-4 border-2 transition-all focus:outline-none focus:ring-2 focus:ring-navy/30 ${
+                  checkedTime
+                    ? 'border-emerald-200 bg-emerald-50/40 cursor-default'
+                    : isSelected
+                    ? 'border-navy bg-navy-50/60 shadow-xs'
+                    : 'border-slate-200 bg-white hover:border-navy/40 hover:bg-slate-50/80 cursor-pointer'
+                }"
+                ${checkedTime ? 'disabled' : ''}
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <!-- Radio / Check indicator -->
+                    <div class="mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                      checkedTime
+                        ? 'border-emerald-500 bg-emerald-500 text-white'
+                        : isSelected
+                        ? 'border-navy bg-navy text-white'
+                        : 'border-slate-300 bg-white'
+                    }">
+                      ${
+                        checkedTime || isSelected
+                          ? `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`
+                          : ''
+                      }
+                    </div>
+                    <div>
+                      <p class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(attendee.name)}</p>
+                      <p class="text-xs text-slate-500 mt-0.5">${getAffiliationHtml(attendee.affiliation)}</p>
+                      ${
+                        checkedTime
+                          ? `<p class="text-xs font-semibold text-emerald-700 mt-1.5">Already checked in &middot; ${formatTimestamp(checkedTime)}</p>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+                  <div class="shrink-0">${getModeBadgeHtml(attendee.mode)}</div>
+                </div>
+              </button>
+            `;
+          })
+          .join('');
+
+        const allCheckedIn = matches.every((m) => Boolean(checkIns[m.id]));
+        const selectedAttendee = matches.find((m) => m.id === selectedAttendeeId);
+
+        resultContainer.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-4 animate-fade-up">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-navy">Multiple Registrations Found</p>
+              <p class="text-sm text-slate-700 font-medium mt-1">
+                Multiple attendees are registered under this email. Please select your name to check in:
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              ${cardsHtml}
+            </div>
+
+            ${
+              allCheckedIn
+                ? `
+                  <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-center text-sm font-semibold text-emerald-800">
+                    All attendees under this email are already checked in.
+                  </div>
+                  <button
+                    type="button"
+                    id="clearMultiSearchBtn"
+                    class="w-full py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors"
+                  >
+                    Check In Another Attendee
+                  </button>
+                `
+                : `
+                  <button
+                    type="button"
+                    id="confirmMultiCheckInBtn"
+                    ${selectedAttendee ? '' : 'disabled'}
+                    class="w-full py-3.5 px-5 rounded-xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-70 ${
+                      selectedAttendee
+                        ? 'bg-emerald-600 hover:bg-emerald-700 text-white active:scale-[0.99] cursor-pointer'
+                        : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                    }"
+                  >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>${
+                      selectedAttendee
+                        ? `Confirm Check-in for ${escapeHtml(selectedAttendee.name)}`
+                        : 'Select a Name Above to Check In'
+                    }</span>
+                  </button>
+                  <div id="checkinErrorBox" class="hidden"></div>
+                `
+            }
+          </div>
+        `;
+
+        // Bind card selection clicks
+        resultContainer.querySelectorAll('.multi-select-card:not([disabled])').forEach((card) => {
+          card.addEventListener('click', () => {
+            selectedAttendeeId = Number(card.getAttribute('data-attendee-id'));
+            renderMultipleMatches(matches);
+          });
+        });
+
+        if (allCheckedIn) {
+          document.getElementById('clearMultiSearchBtn').addEventListener('click', resetKioskForm);
+        } else if (selectedAttendee) {
+          const btn = document.getElementById('confirmMultiCheckInBtn');
+          btn.addEventListener('click', () => performCheckIn(selectedAttendee, btn));
+        }
+      }
+
+      function showInlineCheckInError(attendee, triggerBtn, errorMessage) {
+        const errorBox = document.getElementById('checkinErrorBox');
+        if (!errorBox) return;
+        errorBox.classList.remove('hidden');
+        errorBox.innerHTML = `
+          <div class="rounded-xl bg-rose-50 border border-rose-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-rose-800 animate-fade-up" role="alert">
+            <div>
+              <p class="font-semibold">Check-in failed to sync</p>
+              <p class="text-xs text-rose-700 mt-0.5">${escapeHtml(errorMessage)}</p>
+            </div>
+            <button
+              type="button"
+              id="retryCheckInBtn"
+              class="shrink-0 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors"
+            >
+              Retry
+            </button>
+          </div>
+        `;
+        document.getElementById('retryCheckInBtn').addEventListener('click', () => {
+          errorBox.classList.add('hidden');
+          performCheckIn(attendee, triggerBtn);
+        });
+      }
+
+      async function performCheckIn(attendee, triggerBtn = null) {
+        const nowIso = new Date().toISOString();
+        const originalHtml = triggerBtn ? triggerBtn.innerHTML : '';
+
+        if (isCloudConfigured()) {
+          if (triggerBtn) {
+            triggerBtn.disabled = true;
+            triggerBtn.innerHTML = `
+              <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+              <span>Checking in...</span>
+            `;
+          }
+
+          try {
+            const res = await postToSheet({
+              action: 'checkin',
+              id: attendee.id,
+              name: attendee.name,
+              affiliation: attendee.affiliation,
+              email: attendee.email,
+              mode: attendee.mode,
+              timestamp: nowIso,
+            });
+
+            if (res.status === 'ok' || res.status === 'already_checked_in') {
+              const confirmedTime = res.timestamp || nowIso;
+              checkIns[attendee.id] = confirmedTime;
+              saveCheckIns();
+              lastSyncedAt = new Date().toISOString();
+              showConfirmationScreen(attendee, confirmedTime);
+            } else {
+              throw new Error('Unexpected response from Google Sheets.');
+            }
+          } catch (err) {
+            console.error('Cloud check-in error:', err);
+            if (triggerBtn) {
+              triggerBtn.disabled = false;
+              triggerBtn.innerHTML = originalHtml;
+            }
+            showInlineCheckInError(
+              attendee,
+              triggerBtn,
+              'Could not reach Google Sheets. Please check your internet connection and try again.'
+            );
+          }
+        } else {
+          // Local fallback mode
+          checkIns[attendee.id] = nowIso;
+          saveCheckIns();
+          showConfirmationScreen(attendee, nowIso);
+        }
+      }
+
+      function showConfirmationScreen(attendee, isoTimestamp) {
+        confirmName.textContent = attendee.name;
+        confirmAffiliation.innerHTML = getAffiliationHtml(attendee.affiliation);
+        confirmModeBadge.innerHTML = getModeBadgeHtml(attendee.mode);
+        confirmTime.textContent = formatTimestamp(isoTimestamp);
+
+        lookupSection.classList.add('hidden');
+        confirmationSection.classList.remove('hidden');
+      }
+
+      function resetKioskForm() {
+        emailInput.value = '';
+        selectedAttendeeId = null;
+        resultContainer.innerHTML = '';
+        resultContainer.classList.add('hidden');
+        confirmationSection.classList.add('hidden');
+        lookupSection.classList.remove('hidden');
+        emailInput.focus();
+      }
+
+      // =========================================================================
+      // 6. ORGANIZER DASHBOARD LOGIC
+      // =========================================================================
+      function renderCloudStatusBanner() {
+        if (isCloudConfigured()) {
+          syncNowBtn.classList.remove('hidden');
+          cloudStatusBanner.className =
+            'flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 border border-emerald-200 bg-emerald-50/80 text-emerald-900 text-sm';
+          cloudStatusBanner.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+              <span class="font-semibold">Connected to Google Sheets</span>
+              <span class="text-xs text-emerald-700">${
+                lastSyncedAt ? `&middot; Last synced ${formatTimestamp(lastSyncedAt)}` : '&middot; Ready to sync'
+              }</span>
+            </div>
+          `;
+        } else {
+          syncNowBtn.classList.add('hidden');
+          cloudStatusBanner.className =
+            'flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 border border-amber-200 bg-amber-50/90 text-amber-900 text-sm';
+          cloudStatusBanner.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+              <span><strong>Local Mode</strong> &mdash; Paste your Google Apps Script URL in <code class="px-1.5 py-0.5 rounded bg-amber-100/80 text-xs font-mono">checkin.html</code> to sync with Google Sheets.</span>
+            </div>
+          `;
+        }
+      }
+
+      function renderDashboard() {
+        renderCloudStatusBanner();
+
+        const total = ATTENDEES.length;
+        const checkedIds = Object.keys(checkIns).map(Number);
+        const checkedCount = checkedIds.length;
+        const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+
+        const onsiteTotal = ATTENDEES.filter((a) => a.mode === 'Onsite').length;
+        const onlineTotal = ATTENDEES.filter((a) => a.mode === 'Online').length;
+        const onsiteChecked = ATTENDEES.filter((a) => a.mode === 'Onsite' && checkIns[a.id]).length;
+        const onlineChecked = ATTENDEES.filter((a) => a.mode === 'Online' && checkIns[a.id]).length;
+
+        statTotal.textContent = total;
+        statCheckedIn.textContent = checkedCount;
+        statCheckedInPct.textContent = `${pct}%`;
+        statOnsite.innerHTML = `${onsiteChecked} <span class="text-base font-medium text-slate-400">/ ${onsiteTotal}</span>`;
+        statOnline.innerHTML = `${onlineChecked} <span class="text-base font-medium text-slate-400">/ ${onlineTotal}</span>`;
+
+        // Filter attendees
+        const searchTerm = dashSearchInput.value.trim().toLowerCase();
+
+        const filtered = ATTENDEES.filter((a) => {
+          const isChecked = Boolean(checkIns[a.id]);
+          if (activeFilter === 'checked' && !isChecked) return false;
+          if (activeFilter === 'unchecked' && isChecked) return false;
+          if (activeFilter === 'Onsite' && a.mode !== 'Onsite') return false;
+          if (activeFilter === 'Online' && a.mode !== 'Online') return false;
+          if (searchTerm) {
+            const haystack = `${a.name} ${a.affiliation} ${a.email}`.toLowerCase();
+            if (!haystack.includes(searchTerm)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          attendeeTableBody.innerHTML = '';
+          tableEmptyState.classList.remove('hidden');
+          return;
+        }
+
+        tableEmptyState.classList.add('hidden');
+        attendeeTableBody.innerHTML = filtered
+          .map((a) => {
+            const checkedTime = checkIns[a.id];
+            return `
+              <tr class="hover:bg-slate-50/80 transition-colors">
+                <td class="py-3.5 px-4 text-slate-400 font-medium">${a.id}</td>
+                <td class="py-3.5 px-4">
+                  <div class="font-semibold text-slate-900">${escapeHtml(a.name)}</div>
+                  <div class="text-xs text-slate-500 break-all">${escapeHtml(a.email)}</div>
+                </td>
+                <td class="py-3.5 px-4 text-slate-600 max-w-xs">${getAffiliationHtml(a.affiliation)}</td>
+                <td class="py-3.5 px-4 whitespace-nowrap">${getModeBadgeHtml(a.mode)}</td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  ${
+                    checkedTime
+                      ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Checked In</span>
+                         <div class="text-[11px] text-slate-400 mt-0.5">${formatTimestamp(checkedTime)}</div>`
+                      : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-500">Not Checked In</span>`
+                  }
+                </td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                  <button
+                    type="button"
+                    data-toggle-id="${a.id}"
+                    class="toggle-checkin-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                      checkedTime
+                        ? 'border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-600'
+                        : 'bg-navy hover:bg-navy-dark text-white'
+                    }"
+                  >
+                    ${checkedTime ? 'Undo' : 'Check In'}
+                  </button>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      // Delegate table quick-toggle clicks
+      attendeeTableBody.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.toggle-checkin-btn');
+        if (!btn || btn.disabled) return;
+        const id = Number(btn.getAttribute('data-toggle-id'));
+        const attendee = ATTENDEES.find((a) => a.id === id);
+        if (!attendee) return;
+
+        const isUndo = Boolean(checkIns[id]);
+        const nowIso = new Date().toISOString();
+
+        if (isCloudConfigured()) {
+          btn.disabled = true;
+          btn.textContent = isUndo ? 'Undoing...' : 'Saving...';
+          try {
+            if (isUndo) {
+              await postToSheet({
+                action: 'undo',
+                id: attendee.id,
+                name: attendee.name,
+                email: attendee.email,
+              });
+              delete checkIns[id];
+              showToast(`Check-in undone for ${attendee.name}`);
+            } else {
+              const res = await postToSheet({
+                action: 'checkin',
+                id: attendee.id,
+                name: attendee.name,
+                affiliation: attendee.affiliation,
+                email: attendee.email,
+                mode: attendee.mode,
+                timestamp: nowIso,
+              });
+              checkIns[id] = res.timestamp || nowIso;
+              showToast(`Checked in ${attendee.name}`);
+            }
+            lastSyncedAt = new Date().toISOString();
+            saveCheckIns();
+            renderDashboard();
+          } catch (err) {
+            console.error('Dashboard action failed:', err);
+            showToast(`Failed to sync ${attendee.name} with Google Sheets. Please try again.`);
+            renderDashboard();
+          }
+        } else {
+          if (isUndo) {
+            delete checkIns[id];
+            showToast(`Check-in undone for ${attendee.name}`);
+          } else {
+            checkIns[id] = nowIso;
+            showToast(`Checked in ${attendee.name}`);
+          }
+          saveCheckIns();
+          renderDashboard();
         }
       });
-    }
 
-    // 6. Submit to Google Apps Script
-    document.getElementById('regForm').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const errBox = document.getElementById('submitError');
-      const submitBtn = document.getElementById('submitBtn');
-      errBox.className = 'status-msg';
-      errBox.textContent = '';
+      // Export CSV (UTF-8 with BOM for Excel Vietnamese character support)
+      function exportCsv() {
+        const headers = ['Name', 'Affiliation', 'Email', 'Mode of Attendance', 'Status', 'Check-in Time'];
+        const csvEscape = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
 
-      const mode = document.querySelector('input[name="attendanceMode"]:checked').value;
-      if (
-        mode === 'Online' &&
-        (!userCoords ||
-          userCoords.distKm < MIN_ONLINE_KM ||
-          !Number.isFinite(userCoords.accuracy) ||
-          userCoords.accuracy <= 0 ||
-          userCoords.accuracy > MAX_GPS_ACCURACY_M)
-      ) {
-        errBox.className = 'status-msg status-err';
-        errBox.textContent = 'Please verify a valid GPS location (distance ≥ 25 km, accuracy ≤ 2,500 m) before submitting Online registration.';
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Uploading & submitting registration...';
-
-      try {
-        const feeCategory = document.getElementById('feeCategory').value;
-        const eligInput = document.getElementById('eligibilityFile');
-        const recInput = document.getElementById('receiptFile');
-
-        const eligibilityPayload =
-          feeCategory === 'TERECONET Affiliate' && eligInput.files[0]
-            ? await prepareFilePayload(eligInput.files[0])
-            : null;
-        const receiptPayload =
-          feeCategory === 'Other' && recInput.files[0]
-            ? await prepareFilePayload(recInput.files[0])
-            : null;
-
-        const payload = {
-          fullName: document.getElementById('fullName').value.trim(),
-          email: document.getElementById('email').value.trim(),
-          phone: document.getElementById('phone').value.trim(),
-          affiliation: document.getElementById('affiliation').value.trim(),
-          role: document.getElementById('role').value,
-          province: document.getElementById('province').value.trim(),
-          researchInterests: document.getElementById('researchInterests').value.trim(),
-          attendanceMode: mode,
-          feeCategory: feeCategory,
-          eligibilityFile: eligibilityPayload,
-          receiptFile: receiptPayload,
-          lat: userCoords ? userCoords.lat : '',
-          lng: userCoords ? userCoords.lng : '',
-          accuracy: userCoords ? userCoords.accuracy : ''
-        };
-
-        const res = await fetch(SCRIPT_URL, {
-          method: 'POST',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+        const rows = ATTENDEES.map((a) => {
+          const ts = checkIns[a.id];
+          return [
+            a.name,
+            a.affiliation || '',
+            a.email,
+            a.mode,
+            ts ? 'Checked In' : 'Not Checked In',
+            ts ? formatTimestamp(ts) : '',
+          ]
+            .map(csvEscape)
+            .join(',');
         });
-        const result = await res.json();
 
-        if (!result.ok) {
-          throw new Error(result.error || 'Registration failed. Please try again.');
-        }
-
-        document.getElementById('formWrapper').style.display = 'none';
-        const successScreen = document.getElementById('successScreen');
-        successScreen.style.display = 'block';
-        document.getElementById('successDetail').innerHTML =
-          'Thank you, <strong>' + payload.fullName + '</strong>, for registering for the <em>TERECONET Teacher Education Research Group — Inaugural Meeting</em> (' +
-          (mode === 'Online' ? '<strong>Online via Zoom</strong>' : '<strong>Onsite at 357 Lê Hồng Phong, HCMC</strong>') + ').';
-      } catch (err) {
-        errBox.className = 'status-msg status-err';
-        errBox.textContent = err.message;
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Registration';
+        const csvContent = '\uFEFF' + [headers.map(csvEscape).join(','), ...rows].join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `TERG_Inaugural_CheckIn_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Check-in CSV report exported.');
       }
-    });
+
+      // =========================================================================
+      // 7. VIEW SWITCHING & MODAL EVENTS
+      // =========================================================================
+      toggleViewBtn.addEventListener('click', () => {
+        isOrganizerView = !isOrganizerView;
+        if (isOrganizerView) {
+          checkinView.classList.add('hidden');
+          organizerView.classList.remove('hidden');
+          toggleViewLabel.textContent = 'Back to Check-In';
+          renderDashboard();
+        } else {
+          organizerView.classList.add('hidden');
+          checkinView.classList.remove('hidden');
+          toggleViewLabel.textContent = 'Organizer Dashboard';
+          resetKioskForm();
+        }
+      });
+
+      emailSearchForm.addEventListener('submit', handleEmailSearch);
+      nextAttendeeBtn.addEventListener('click', resetKioskForm);
+
+      dashSearchInput.addEventListener('input', renderDashboard);
+      filterButtons.addEventListener('click', (e) => {
+        const pill = e.target.closest('.filter-pill');
+        if (!pill) return;
+        activeFilter = pill.getAttribute('data-filter');
+        filterButtons.querySelectorAll('.filter-pill').forEach((btn) => {
+          const isActive = btn === pill;
+          btn.className = `filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
+            isActive ? 'bg-navy text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+          }`;
+        });
+        renderDashboard();
+      });
+
+      syncNowBtn.addEventListener('click', () => syncFromSheet(false));
+      exportCsvBtn.addEventListener('click', exportCsv);
+
+      // Reset Modal handlers
+      openResetModalBtn.addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+
+      function closeResetModal() {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      }
+
+      cancelResetBtn.addEventListener('click', closeResetModal);
+      resetModal.addEventListener('click', (e) => {
+        if (e.target === resetModal) closeResetModal();
+      });
+
+      confirmResetBtn.addEventListener('click', () => {
+        checkIns = {};
+        saveCheckIns();
+        closeResetModal();
+        renderDashboard();
+        showToast('Local check-in cache has been reset.');
+      });
+
+      // Focus email input & hydrate from Google Sheets on initial load
+      window.addEventListener('DOMContentLoaded', () => {
+        emailInput.focus();
+        if (isCloudConfigured()) {
+          syncFromSheet(true);
+        }
+      });
+    })();
   </script>
 </body>
 </html>
