@@ -32,7 +32,6 @@
     };
   </script>
   <style>
-    /* Smooth subtle animations */
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
@@ -70,7 +69,6 @@
   <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
-        <!-- Academic Crest Icon -->
         <div class="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center shadow-sm shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
@@ -108,9 +106,7 @@
     <!-- VIEW 1: ATTENDEE CHECK-IN KIOSK                           -->
     <!-- ========================================================= -->
     <section id="checkinView" class="max-w-xl mx-auto">
-      <!-- Primary Check-In Card -->
       <div class="bg-white rounded-2xl shadow-md shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
-        <!-- Subtle Top Accent Bar -->
         <div class="h-1.5 bg-gradient-to-r from-navy via-navy-light to-navy"></div>
 
         <div class="p-6 sm:p-8">
@@ -129,7 +125,12 @@
               </p>
             </div>
 
-            <form id="emailSearchForm" class="space-y-4" novalidate>
+            <form
+              id="emailSearchForm"
+              class="space-y-4"
+              novalidate
+              onsubmit="event.preventDefault(); handleEmailSearch(event);"
+            >
               <div>
                 <label for="emailInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
                   Registered Email Address
@@ -162,7 +163,7 @@
               </button>
             </form>
 
-            <!-- Inline Result Area (Step 2a, 2b, 2c) -->
+            <!-- Inline Result Area -->
             <div id="resultContainer" class="mt-6 hidden"></div>
           </div>
 
@@ -205,7 +206,6 @@
         </div>
       </div>
 
-      <!-- Subtle Kiosk Footer Hint -->
       <p class="text-center text-xs text-slate-400 mt-5">
         Need assistance? Please speak with a member of the organizing team at the registration desk.
       </p>
@@ -216,13 +216,10 @@
     <!-- ========================================================= -->
     <section id="organizerView" class="hidden space-y-6 animate-fade-up">
       <!-- Cloud / Local Mode Status Banner -->
-      <div id="cloudStatusBanner" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 border text-sm">
-        <!-- Populated dynamically based on isCloudConfigured() -->
-      </div>
+      <div id="cloudStatusBanner" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 border text-sm"></div>
 
       <!-- Summary Stat Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Total Registered -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Registered</p>
           <div class="mt-2 flex items-baseline justify-between">
@@ -231,7 +228,6 @@
           </div>
         </div>
 
-        <!-- Checked In -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Checked In</p>
           <div class="mt-2 flex items-baseline justify-between">
@@ -240,7 +236,6 @@
           </div>
         </div>
 
-        <!-- Onsite Checked In -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Onsite Checked In</p>
           <div class="mt-2 flex items-baseline justify-between">
@@ -249,7 +244,6 @@
           </div>
         </div>
 
-        <!-- Online Checked In -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Online Checked In</p>
           <div class="mt-2 flex items-baseline justify-between">
@@ -284,7 +278,7 @@
               <button
                 id="syncNowBtn"
                 type="button"
-                class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-sm font-semibold transition-colors"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-sm font-semibold transition-colors"
               >
                 <svg id="syncNowIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -339,13 +333,11 @@
                 <th class="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
-            <tbody id="attendeeTableBody" class="divide-y divide-slate-100 text-sm">
-              <!-- Populated dynamically -->
-            </tbody>
+            <tbody id="attendeeTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
           </table>
         </div>
 
-        <!-- Empty State for Table -->
+        <!-- Empty State -->
         <div id="tableEmptyState" class="hidden py-12 text-center text-slate-500 text-sm">
           No attendees match your current search or filter criteria.
         </div>
@@ -353,10 +345,10 @@
     </section>
   </main>
 
-  <!-- Custom Reset Confirmation Modal (Replaces window.confirm) -->
+  <!-- Custom Reset Confirmation Modal (No window.confirm) -->
   <div
     id="resetModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="resetModalTitle"
@@ -371,7 +363,7 @@
         <div>
           <h3 id="resetModalTitle" class="text-lg font-bold text-slate-900">Reset Local Cache?</h3>
           <p class="text-sm text-slate-500 mt-1">
-            This will clear all locally cached check-in timestamps from this browser. If connected to Google Sheets, you can click "Sync Now" to reload live records from the sheet.
+            This clears locally cached check-in timestamps from this browser. Click "Sync Now" anytime to reload live records from Google Sheets.
           </p>
         </div>
       </div>
@@ -407,25 +399,912 @@
   <!-- Application Script -->
   <script>
     // =========================================================================
-    // GOOGLE APPS SCRIPT CONFIGURATION
-    // Paste your deployed Google Apps Script Web App URL below to sync live
-    // check-ins with Google Sheets. Leave as-is for offline/local kiosk mode.
+    // 1. CONFIGURATION & HELPER FUNCTIONS
     // =========================================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLPQbYCnTo9Miq5MV66ghOQVomLM4uLXafnIfMZ-UlOOiaaYk8dv9-VSux_RMWw2AQ/exec";
+    const STORAGE_KEY = "terg_inaugural_checkins_v2";
+
+    let toastTimer = null;
 
     function isCloudConfigured() {
-// ... existing code ... -->
-      function showToast(message, type = 'info') {
-        toastMessage.textContent = message;
-        toastEl.classList.remove('hidden', 'bg-slate-900', 'bg-emerald-700', 'bg-rose-700');
-        toastEl.classList.add(
-          'flex',
-          type === 'error' ? 'bg-rose-700' : type === 'success' ? 'bg-emerald-700' : 'bg-slate-900'
-        );
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.add('hidden');
-          toastEl.classList.remove('flex');
-        }, 3200);
+      return typeof SCRIPT_URL === "string" &&
+        SCRIPT_URL.trim().startsWith("https://script.google.com/macros/s/") &&
+        SCRIPT_URL.trim().endsWith("/exec");
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatTimestamp(iso) {
+      if (!iso) return "";
+      const date = new Date(iso);
+      if (isNaN(date.getTime())) return String(iso);
+      return date.toLocaleString(undefined, {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+
+    function getModeBadgeHtml(mode) {
+      const isOnsite = String(mode).toLowerCase() === "onsite";
+      if (isOnsite) {
+        return '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Onsite</span>';
       }
-// ... existing code ... -->
+      return '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/70"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Online</span>';
+    }
+
+    function getAffiliationHtml(aff) {
+      const cleaned = aff ? String(aff).trim() : "";
+      if (!cleaned) {
+        return '<span class="italic text-slate-400">Not provided</span>';
+      }
+      return escapeHtml(cleaned);
+    }
+
+    function showToast(msg, type = "info") {
+      const toastEl = document.getElementById("toast");
+      const toastMessage = document.getElementById("toastMessage");
+      if (!toastEl || !toastMessage) return;
+
+      toastMessage.textContent = msg;
+      toastEl.classList.remove("hidden", "bg-slate-900", "bg-emerald-700", "bg-rose-700");
+      toastEl.classList.add(
+        "flex",
+        type === "error" ? "bg-rose-700" : type === "success" ? "bg-emerald-700" : "bg-slate-900"
+      );
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add("hidden");
+        toastEl.classList.remove("flex");
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 2. COMPLETE ATTENDEE DATASET (87 ATTENDEES)
+    // =========================================================================
+    const ATTENDEES = [
+      { id: 1, name: "Thanh Nhan Nguyen", affiliation: "Dainam University", email: "thanhnhan.sjd@gmail.com", mode: "Online" },
+      { id: 2, name: "Viet-Anh Hoang-Dinh", affiliation: "University of Languages and International Studies", email: "hoangdinhvietanh@gmail.com", mode: "Online" },
+      { id: 3, name: "Nguyen Thanh Huyen", affiliation: "Taiwan Tech", email: "nguyenthanhhuyen0606@gmail.com", mode: "Online" },
+      { id: 4, name: "Nguyen Thu Nguyet", affiliation: "Central Queensland University", email: "12300923@cqumail.com", mode: "Online" },
+      { id: 5, name: "Dao Bui Dieu Minh", affiliation: "Hanoi University", email: "graceminhdao@gmail.com", mode: "Online" },
+      { id: 6, name: "Đặng Thanh Danh", affiliation: "Peace International School", email: "thanhdanh0602@gmail.com", mode: "Online" },
+      { id: 7, name: "Huỳnh Hửu Khoa", affiliation: "Peace International School", email: "huynhhuukhoa2023@gmail.com", mode: "Online" },
+      { id: 8, name: "Dao Ngoc Bich", affiliation: "FPT University", email: "bichdaongoc214.ulis@gmail.com", mode: "Online" },
+      { id: 9, name: "CHANDRAHAS RATHOD", affiliation: "Independent ESL Teacher", email: "chandrahas.rathod@gmail.com", mode: "Online" },
+      { id: 10, name: "Nguyen Cuong", affiliation: "Taiwan Tech", email: "nguyenhuycuong1105@gmail.com", mode: "Online" },
+      { id: 11, name: "Huy Ngô", affiliation: "NTNU (National Taiwan Normal University)", email: "ngohuytma@gmail.com", mode: "Online" },
+      { id: 12, name: "Pham Thi My Phung", affiliation: "Freelance", email: "myphung231@gmail.com", mode: "Online" },
+      { id: 13, name: "Nguyễn Thị Thanh Vân", affiliation: "Ha Noi University of Education", email: "thanhvan0713@gmail.com", mode: "Online" },
+      { id: 14, name: "Nguyễn Thị Kiều Trinh", affiliation: "University of Languages and International Studies", email: "kieutrinh99hnue@gmail.com", mode: "Online" },
+      { id: 15, name: "Nguyen Hoang Nhi", affiliation: "Quy Nhon University", email: "hoangnhinguyen1011@gmail.com", mode: "Online" },
+      { id: 16, name: "Bui Thi Thanh Huyen", affiliation: "Ton Duc Thang University", email: "thhuyenn1602@gmail.com", mode: "Online" },
+      { id: 17, name: "Tran Nhat Trong", affiliation: "Foreign Trade University", email: "tranhatrong@gmail.com", mode: "Online" },
+      { id: 18, name: "Trần Nhật Linh Chi", affiliation: "Hoa Sen University", email: "trannhatlinhchi1305@gmail.com", mode: "Online" },
+      { id: 19, name: "Nguyễn Thiên Ngọc", affiliation: "Ho Chi Minh City University of Education", email: "ntngoc1482007@gmail.com", mode: "Online" },
+      { id: 20, name: "Dinh Thi Ngoc Bich", affiliation: "Ielts Ngoc Bich", email: "dtnbich2012@gmail.com", mode: "Online" },
+      { id: 21, name: "TÔ NGỌC TIỂU LINH", affiliation: "Freelance", email: "tieulinhto.2112@gmail.com", mode: "Online" },
+      { id: 22, name: "Nguyễn Thị Uyên Phương", affiliation: "Yersin University of Da Lat", email: "ngphuonguyen05@gmail.com", mode: "Online" },
+      { id: 23, name: "Trịnh Ngọc Anh", affiliation: "Lecturer - University of Languages and International Studies, Vietnam National University", email: "trinhngocanheducation@gmail.com", mode: "Online" },
+      { id: 24, name: "Minh Thư", affiliation: "Thai Nguyen University of Education", email: "mthunguyen0619@gmail.com", mode: "Online" },
+      { id: 25, name: "Ha Hong Ngoc", affiliation: "University of Science and Education - The University of Danang", email: "hhngocc@gmail.com", mode: "Online" },
+      { id: 26, name: "Phạm Mai Phương", affiliation: "Le Khiet High School for the gifted", email: "maiphuonglekhiet@gmail.com", mode: "Online" },
+      { id: 27, name: "Tran Ngo Hanh Thao", affiliation: "University of Pannonia", email: "hanhthaodn2103@gmail.com", mode: "Online" },
+      { id: 28, name: "Dang Thi Nguyen", affiliation: "Vinh University", email: "dangnguyen29@gmail.com", mode: "Online" },
+      { id: 29, name: "Lò Thị Ngọc Anh", affiliation: "Rikkei Education", email: "anhlo.work@gmail.com", mode: "Online" },
+      { id: 30, name: "Do Bich Hong Ngoc", affiliation: "FPT Polytechnic", email: "dobichhongngoc@gmail.com", mode: "Online" },
+      { id: 31, name: "Dinh To Uyen", affiliation: "Freelance", email: "uyendinh0204@gmail.com", mode: "Online" },
+      { id: 32, name: "Huỳnh kim hiền", affiliation: "Yersin university", email: "huynhhien.hk@gmail.com", mode: "Online" },
+      { id: 33, name: "TRAN KHANH LINH", affiliation: "Universiti Sains Malaysia", email: "khanhlinhtran1104@gmail.com", mode: "Online" },
+      { id: 34, name: "Pham Dieu Tien", affiliation: "University of Economics - the University of Da Nang", email: "tiendtp.6200@gmail.com", mode: "Online" },
+      { id: 35, name: "Dang Nguyen Ngan Ha", affiliation: "KTDC Center", email: "dangnguyennganha1910@gmail.com", mode: "Onsite" },
+      { id: 36, name: "Lê Thị Thuý An", affiliation: "Weset English Center", email: "thuyannn2310@gmail.com", mode: "Onsite" },
+      { id: 37, name: "Tran Nguyen Quynh Nhu", affiliation: "Ho Chi Minh City University of Technology (HCMUT)", email: "nhu.nqtran7@gmail.com", mode: "Onsite" },
+      { id: 38, name: "Khoa Do", affiliation: "University of Warwick", email: "dokhoa060194@gmail.com", mode: "Onsite" },
+      { id: 39, name: "Nguyễn Thị Thanh Hà", affiliation: "The National College of Education HCMC", email: "ha.nguyenthithanh2019@gmail.com", mode: "Onsite" },
+      { id: 40, name: "Phan Minh Thuận", affiliation: "Independent researcher", email: "phanminhthuan2504@gmail.com", mode: "Onsite" },
+      { id: 41, name: "Trương Vĩnh Xuân", affiliation: "AUM", email: "vinhxuan63@gmail.com", mode: "Onsite" },
+      { id: 42, name: "Trương Triệu Vỹ", affiliation: "", email: "truongtrieuvy.work@gmail.com", mode: "Onsite" },
+      { id: 43, name: "Dinh Hoai Nhi", affiliation: "Freelance teacher", email: "nhidh712@gmail.com", mode: "Onsite" },
+      { id: 44, name: "Pham Que Anh", affiliation: "Van Lang University", email: "phamqueanh201@gmail.com", mode: "Onsite" },
+      { id: 45, name: "Tran Thi Mai", affiliation: "Van Lang University", email: "maitran.graphicdesign@gmail.com", mode: "Onsite" },
+      { id: 46, name: "Than Thi Ngoc Anh", affiliation: "University of Social Sciences and Humanities", email: "thanngocanh2011@gmail.com", mode: "Onsite" },
+      { id: 47, name: "Lương Khải Siêu", affiliation: "Ho Chi Minh Open University", email: "luongkhaisieu97@gmail.com", mode: "Onsite" },
+      { id: 48, name: "Nguyễn Ngọc Trung", affiliation: "The Yeast Education Company", email: "nguyentrung.vusg@gmail.com", mode: "Onsite" },
+      { id: 49, name: "Lê Huỳnh Hà Vân (Mây)", affiliation: "Đại Học Văn Lang", email: "havan235@gmail.com", mode: "Onsite" },
+      { id: 50, name: "Nguyễn Thị Hương Mến", affiliation: "Tereconet", email: "huongmen.teaching@gmail.com", mode: "Onsite" },
+      { id: 51, name: "Phạm Mạnh Trí", affiliation: "Global South Collective", email: "tripham.230901@gmail.com", mode: "Onsite" },
+      { id: 52, name: "Trần Mai Thi", affiliation: "University of St. Andrews", email: "thi.mt.97@gmail.com", mode: "Onsite" },
+      { id: 53, name: "Thái Kha Trân", affiliation: "Đại học Văn Hiến", email: "tranhelice963@gmail.com", mode: "Onsite" },
+      { id: 54, name: "Huynh Thi Hau", affiliation: "Hochiminh City Open University", email: "jennyhuynh2311993@gmail.com", mode: "Onsite" },
+      { id: 55, name: "Nguyễn Thảo Như", affiliation: "Freelance", email: "nguyentnhu519@gmail.com", mode: "Onsite" },
+      { id: 56, name: "Nguyễn Văn Trường", affiliation: "Ton Duc Thang University", email: "nguyenvantruong150901@gmail.com", mode: "Onsite" },
+      { id: 57, name: "Phan Nguyen Khanh Duy", affiliation: "English Center", email: "phannguyenkhanhduy2408@gmail.com", mode: "Onsite" },
+      { id: 58, name: "Cao Thị Xuân Tú", affiliation: "Vietnam Aviation Academy", email: "tucao2605@gmail.com", mode: "Onsite" },
+      { id: 59, name: "Vũ Phương Hồng Ngọc", affiliation: "Foreign Trade University", email: "vuphuonghongngoc@gmail.com", mode: "Onsite" },
+      { id: 60, name: "Nguyễn Phạm Huỳnh Phước Bình", affiliation: "Ho Chi Minh University of Banking", email: "pbinh1306@gmail.com", mode: "Onsite" },
+      { id: 61, name: "Nguyen Mai Huong", affiliation: "Dallia", email: "huong250103@gmail.com", mode: "Onsite" },
+      { id: 62, name: "Võ Nghĩa", affiliation: "TERECONET", email: "nghiavotrong2104@gmail.com", mode: "Onsite" },
+      { id: 63, name: "Trần Hồng Liên", affiliation: "The New Era", email: "tranhonglien0509@gmail.com", mode: "Onsite" },
+      { id: 64, name: "Do Thu Trang", affiliation: "Sedbergh School Vietnam", email: "trangdo.esl@gmail.com", mode: "Onsite" },
+      { id: 65, name: "Trần Trương Thị Ngọc", affiliation: "Ho Chi Minh city University of Education", email: "trantruongthingoc2016@gmail.com", mode: "Onsite" },
+      { id: 66, name: "Mã Văn Quí", affiliation: "Ho Chi Minh University of Banking", email: "mavanquitpbl2016@gmail.com", mode: "Onsite" },
+      { id: 67, name: "Từ Văn Năm", affiliation: "Hochiminh University of Banking", email: "tuvannam288@gmail.com", mode: "Onsite" },
+      { id: 68, name: "Lý Nhã Yến", affiliation: "Horizon Media & Education", email: "9lynhayen@gmail.com", mode: "Onsite" },
+      { id: 69, name: "Nguyễn Trọng Kha", affiliation: "VUS", email: "khanguyen95@gmail.com", mode: "Onsite" },
+      { id: 70, name: "Nguyễn Thảo Anh", affiliation: "yola", email: "atn112889@gmail.com", mode: "Onsite" },
+      { id: 71, name: "Nguyễn Vũ Uyên Chi", affiliation: "Việt Anh K-12", email: "nguyenvuuyenchi128@gmail.com", mode: "Onsite" },
+      { id: 72, name: "Lương Hữu Nam", affiliation: "Ho Chi Minh University of Transport", email: "luongnam0413@gmail.com", mode: "Onsite" },
+      { id: 73, name: "Nguyễn Minh Quang", affiliation: "Academy of Public Adminstration and Governance - Ho Chi Minh City Campus", email: "nguyenminhquang020@gmail.com", mode: "Onsite" },
+      { id: 74, name: "Nguyễn Hồ Ngọc Anh", affiliation: "Ho Chi Minh City Open University", email: "ngocanh.work2022@gmail.com", mode: "Onsite" },
+      { id: 75, name: "Nguyễn Thị Minh Duyên", affiliation: "Van Lang university", email: "minhduyen1807@gmail.com", mode: "Onsite" },
+      { id: 76, name: "Trần Kim Duyên", affiliation: "English center", email: "tkduyen99@gmail.com", mode: "Onsite" },
+      { id: 77, name: "Thai Thi Ngoc Linh", affiliation: "ATY school", email: "linhthai.201101@gmail.com", mode: "Onsite" },
+      { id: 78, name: "Nguyen Viet Anh", affiliation: "Freelance", email: "nguyenvietanh10a2nh1@gmail.com", mode: "Onsite" },
+      { id: 79, name: "Trịnh Anh Thư", affiliation: "University of foreign languages and information technology", email: "trinhthu1603@gmail.com", mode: "Onsite" },
+      { id: 80, name: "Nguyễn Huỳnh Khánh Vy", affiliation: "Ly Tu Trong College", email: "nguyenhuynhkhanhvy@lttc.edu.vn", mode: "Onsite" },
+      { id: 81, name: "Nguyễn Thị Hoa", affiliation: "HCM City Open University", email: "nguyenhoahvnh92@gmail.com", mode: "Onsite" },
+      { id: 82, name: "Nguyễn Diệp Chi", affiliation: "Dang Van Bat Primary School", email: "nguyenhoahvnh92@gmail.com", mode: "Onsite" },
+      { id: 83, name: "Lê Thị Mỹ Duyên", affiliation: "Nong Lam University HCMC", email: "duyen.lethimy@hcmuaf.edu.vn", mode: "Onsite" },
+      { id: 84, name: "Trần Trường Hải", affiliation: "Hoa Sen University", email: "trantruonghai4566@gmail.com", mode: "Onsite" },
+      { id: 85, name: "Pham Khac Thoi", affiliation: "Ho Chi Minh Banking University", email: "thoipk@hub.edu.vn", mode: "Onsite" },
+      { id: 86, name: "Nguyen Khanh Linh", affiliation: "Industrial University of HCMC", email: "khanhlinhtesol@gmail.com", mode: "Onsite" },
+      { id: 87, name: "Nguyễn Phương Thảo", affiliation: "HUTECH", email: "np.thao@hutech.edu.vn", mode: "Onsite" }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    let checkins = loadLocalCheckins(); // { [id]: ISOString }
+    let currentView = "checkin";        // "checkin" | "organizer"
+    let currentFilter = "all";          // "all" | "checked" | "unchecked" | "Onsite" | "Online"
+    let selectedMultiId = null;         // selected attendee ID when email has multiple matches
+    let cloudStatus = isCloudConfigured() ? "syncing" : "local"; // "syncing" | "connected" | "error" | "local"
+    let lastSyncedAt = null;
+    let isSyncing = false;
+
+    function loadLocalCheckins() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function saveLocalCheckins() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkins));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+    }
+
+    // =========================================================================
+    // 4. DOM REFERENCES
+    // =========================================================================
+    const checkinView = document.getElementById("checkinView");
+    const organizerView = document.getElementById("organizerView");
+    const toggleViewBtn = document.getElementById("toggleViewBtn");
+    const toggleViewLabel = document.getElementById("toggleViewLabel");
+
+    const lookupSection = document.getElementById("lookupSection");
+    const confirmationSection = document.getElementById("confirmationSection");
+    const emailSearchForm = document.getElementById("emailSearchForm");
+    const emailInput = document.getElementById("emailInput");
+    const resultContainer = document.getElementById("resultContainer");
+
+    const confirmName = document.getElementById("confirmName");
+    const confirmModeBadge = document.getElementById("confirmModeBadge");
+    const confirmAffiliation = document.getElementById("confirmAffiliation");
+    const confirmTime = document.getElementById("confirmTime");
+    const nextAttendeeBtn = document.getElementById("nextAttendeeBtn");
+
+    const cloudStatusBanner = document.getElementById("cloudStatusBanner");
+    const statTotal = document.getElementById("statTotal");
+    const statCheckedIn = document.getElementById("statCheckedIn");
+    const statCheckedInPct = document.getElementById("statCheckedInPct");
+    const statOnsite = document.getElementById("statOnsite");
+    const statOnline = document.getElementById("statOnline");
+    const dashSearchInput = document.getElementById("dashSearchInput");
+    const filterButtons = document.getElementById("filterButtons");
+    const attendeeTableBody = document.getElementById("attendeeTableBody");
+    const tableEmptyState = document.getElementById("tableEmptyState");
+
+    const syncNowBtn = document.getElementById("syncNowBtn");
+    const syncNowIcon = document.getElementById("syncNowIcon");
+    const syncNowLabel = document.getElementById("syncNowLabel");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+    const openResetModalBtn = document.getElementById("openResetModalBtn");
+    const resetModal = document.getElementById("resetModal");
+    const cancelResetBtn = document.getElementById("cancelResetBtn");
+    const confirmResetBtn = document.getElementById("confirmResetBtn");
+
+    // =========================================================================
+    // 5. CLOUD SYNC (GOOGLE APPS SCRIPT)
+    // =========================================================================
+    async function syncFromSheet(showFeedback = false) {
+      if (!isCloudConfigured()) {
+        cloudStatus = "local";
+        renderCloudStatusBanner();
+        return;
+      }
+      if (isSyncing) return;
+
+      isSyncing = true;
+      cloudStatus = "syncing";
+      renderCloudStatusBanner();
+      if (syncNowIcon) syncNowIcon.classList.add("animate-spin");
+      if (syncNowLabel) syncNowLabel.textContent = "Syncing...";
+
+      try {
+        const res = await fetch(SCRIPT_URL, { method: "GET" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        const remoteCheckins = {};
+        if (data && data.checkins && typeof data.checkins === "object" && !Array.isArray(data.checkins)) {
+          Object.keys(data.checkins).forEach((key) => {
+            const rec = data.checkins[key];
+            if (rec && typeof rec === "object") {
+              remoteCheckins[String(key)] = rec.timestamp || new Date().toISOString();
+            } else if (typeof rec === "string") {
+              remoteCheckins[String(key)] = rec;
+            }
+          });
+        } else if (Array.isArray(data)) {
+          data.forEach((rec) => {
+            if (rec && rec.id !== undefined) {
+              remoteCheckins[String(rec.id)] = rec.timestamp || new Date().toISOString();
+            }
+          });
+        } else if (data && Array.isArray(data.checkins)) {
+          data.checkins.forEach((rec) => {
+            if (rec && rec.id !== undefined) {
+              remoteCheckins[String(rec.id)] = rec.timestamp || new Date().toISOString();
+            }
+          });
+        }
+
+        checkins = remoteCheckins;
+        saveLocalCheckins();
+        cloudStatus = "connected";
+        lastSyncedAt = new Date().toISOString();
+
+        if (currentView === "organizer") {
+          renderDashboard();
+        }
+        if (showFeedback) {
+          showToast("Synced with Google Sheets", "success");
+        }
+      } catch (err) {
+        cloudStatus = "error";
+        if (showFeedback) {
+          showToast("Could not sync with Google Sheets", "error");
+        }
+      } finally {
+        isSyncing = false;
+        if (syncNowIcon) syncNowIcon.classList.remove("animate-spin");
+        if (syncNowLabel) syncNowLabel.textContent = "Sync Now";
+        renderCloudStatusBanner();
+      }
+    }
+
+    async function postToSheet(payload) {
+      if (!isCloudConfigured()) {
+        return { status: "ok", local: true };
+      }
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        throw new Error("Server returned HTTP " + res.status);
+      }
+      const data = await res.json();
+      if (data && data.status === "error") {
+        throw new Error(data.message || "Apps Script returned an error");
+      }
+      return data;
+    }
+
+    // =========================================================================
+    // 6. ATTENDEE LOOKUP & CHECK-IN FLOW
+    // =========================================================================
+    function handleEmailSearch(event) {
+      if (event) {
+        event.preventDefault();
+        if (event._tergHandled) return false;
+        event._tergHandled = true;
+      }
+
+      const rawQuery = emailInput.value.trim().toLowerCase();
+      selectedMultiId = null;
+
+      if (!rawQuery) {
+        renderErrorMessage("Please enter your registered email address to continue.");
+        emailInput.focus();
+        return false;
+      }
+
+      const matches = ATTENDEES.filter((a) => a.email.trim().toLowerCase() === rawQuery);
+
+      if (matches.length === 0) {
+        renderNotFound(emailInput.value.trim());
+      } else if (matches.length === 1) {
+        renderSingleMatch(matches[0]);
+      } else {
+        renderMultipleMatches(matches);
+      }
+      return false;
+    }
+
+    function renderErrorMessage(message) {
+      resultContainer.classList.remove("hidden");
+      resultContainer.innerHTML = `
+        <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 flex items-start gap-3 animate-fade-up">
+          <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div>${escapeHtml(message)}</div>
+        </div>
+      `;
+    }
+
+    function renderNotFound(enteredEmail) {
+      resultContainer.classList.remove("hidden");
+      resultContainer.innerHTML = `
+        <div class="rounded-2xl border border-rose-200 bg-rose-50/70 p-5 animate-fade-up">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-rose-900">Registration Not Found</h3>
+              <p class="text-sm text-rose-700 mt-1">
+                We couldn't find <span class="font-semibold">${escapeHtml(enteredEmail)}</span> on the attendee list. Please double-check for typos or ask the registration desk for help.
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSingleMatch(attendee) {
+      const checkedAt = checkins[String(attendee.id)];
+      resultContainer.classList.remove("hidden");
+
+      resultContainer.innerHTML = `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 space-y-4 animate-fade-up">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Registered Attendee</p>
+              <h3 class="text-lg font-bold text-slate-900 mt-0.5">${escapeHtml(attendee.name)}</h3>
+            </div>
+            <div class="shrink-0">${getModeBadgeHtml(attendee.mode)}</div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2.5 text-sm">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Affiliation</span>
+              <span class="text-slate-700 font-medium">${getAffiliationHtml(attendee.affiliation)}</span>
+            </div>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Email</span>
+              <span class="text-slate-600">${escapeHtml(attendee.email)}</span>
+            </div>
+          </div>
+
+          <div id="checkinInlineError" class="hidden"></div>
+
+          ${
+            checkedAt
+              ? `
+                <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 flex items-center justify-between gap-2 text-emerald-800 text-sm">
+                  <div class="flex items-center gap-2 font-semibold">
+                    <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Already Checked In</span>
+                  </div>
+                  <span class="text-xs font-medium text-emerald-700">${escapeHtml(formatTimestamp(checkedAt))}</span>
+                </div>
+              `
+              : `
+                <button
+                  id="confirmSingleCheckinBtn"
+                  type="button"
+                  onclick="performCheckIn(${attendee.id}, this)"
+                  class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-600"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Check-in</span>
+                </button>
+              `
+          }
+        </div>
+      `;
+    }
+
+    function renderMultipleMatches(matches) {
+      resultContainer.classList.remove("hidden");
+
+      const cardsHtml = matches
+        .map((attendee) => {
+          const checkedAt = checkins[String(attendee.id)];
+          const isSelected = selectedMultiId === attendee.id;
+          return `
+            <div
+              onclick="${checkedAt ? "" : `selectMultiAttendee(${attendee.id})`}"
+              class="rounded-xl border p-4 transition-all ${
+                checkedAt
+                  ? "border-emerald-200 bg-emerald-50/50 cursor-default"
+                  : isSelected
+                    ? "border-navy bg-navy-50/70 ring-2 ring-navy/25 cursor-pointer"
+                    : "border-slate-200 bg-white hover:border-navy/40 cursor-pointer"
+              }"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                    checkedAt
+                      ? "border-emerald-500 bg-emerald-500 text-white"
+                      : isSelected
+                        ? "border-navy bg-navy text-white"
+                        : "border-slate-300 bg-white"
+                  }">
+                    ${
+                      checkedAt || isSelected
+                        ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>'
+                        : ""
+                    }
+                  </div>
+                  <div>
+                    <p class="font-bold text-slate-900">${escapeHtml(attendee.name)}</p>
+                    <p class="text-xs text-slate-500 mt-0.5">${getAffiliationHtml(attendee.affiliation)}</p>
+                    ${
+                      checkedAt
+                        ? `<p class="text-xs font-semibold text-emerald-700 mt-1.5">Checked in at ${escapeHtml(formatTimestamp(checkedAt))}</p>`
+                        : ""
+                    }
+                  </div>
+                </div>
+                <div class="shrink-0">${getModeBadgeHtml(attendee.mode)}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const allCheckedIn = matches.every((m) => Boolean(checkins[String(m.id)]));
+
+      resultContainer.innerHTML = `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 space-y-4 animate-fade-up">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-navy">Multiple Registrations Found</p>
+            <p class="text-sm text-slate-600 mt-0.5">
+              This email is registered for ${matches.length} attendees. Please select your name below to check in.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">${cardsHtml}</div>
+
+          <div id="checkinInlineError" class="hidden"></div>
+
+          ${
+            allCheckedIn
+              ? `<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-center text-sm font-semibold text-emerald-800">All attendees under this email are checked in.</div>`
+              : `
+                <button
+                  id="confirmMultiCheckinBtn"
+                  type="button"
+                  ${selectedMultiId ? "" : "disabled"}
+                  onclick="if (selectedMultiId) performCheckIn(selectedMultiId, this)"
+                  class="w-full py-3.5 px-5 rounded-xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 ${
+                    selectedMultiId
+                      ? "bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                      : "bg-slate-200 text-slate-400 cursor-not-allowed"
+                  }"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Check-in Selected Attendee</span>
+                </button>
+              `
+          }
+        </div>
+      `;
+    }
+
+    function selectMultiAttendee(id) {
+      selectedMultiId = id;
+      const rawQuery = emailInput.value.trim().toLowerCase();
+      const matches = ATTENDEES.filter((a) => a.email.trim().toLowerCase() === rawQuery);
+      renderMultipleMatches(matches);
+    }
+
+    async function performCheckIn(attendeeId, buttonEl) {
+      const attendee = ATTENDEES.find((a) => a.id === attendeeId);
+      if (!attendee) return;
+
+      const originalHtml = buttonEl ? buttonEl.innerHTML : "";
+      if (buttonEl) {
+        buttonEl.disabled = true;
+        buttonEl.innerHTML = `
+          <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          <span>Checking in...</span>
+        `;
+      }
+
+      const inlineErr = document.getElementById("checkinInlineError");
+      if (inlineErr) {
+        inlineErr.classList.add("hidden");
+        inlineErr.innerHTML = "";
+      }
+
+      const timestamp = new Date().toISOString();
+
+      try {
+        await postToSheet({
+          action: "checkin",
+          id: attendee.id,
+          name: attendee.name,
+          affiliation: attendee.affiliation,
+          email: attendee.email,
+          mode: attendee.mode,
+          timestamp: timestamp,
+        });
+
+        checkins[String(attendee.id)] = timestamp;
+        saveLocalCheckins();
+        cloudStatus = isCloudConfigured() ? "connected" : "local";
+        lastSyncedAt = timestamp;
+        showConfirmation(attendee, timestamp);
+        showToast("Checked in " + attendee.name, "success");
+      } catch (err) {
+        if (buttonEl) {
+          buttonEl.disabled = false;
+          buttonEl.innerHTML = originalHtml;
+        }
+        if (inlineErr) {
+          inlineErr.classList.remove("hidden");
+          inlineErr.innerHTML = `
+            <div class="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800 flex flex-wrap items-center justify-between gap-2">
+              <span>Could not save check-in to Google Sheets. Please check your connection and try again.</span>
+              <button
+                type="button"
+                onclick="performCheckIn(${attendee.id}, document.getElementById('confirmSingleCheckinBtn') || document.getElementById('confirmMultiCheckinBtn'))"
+                class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors"
+              >
+                Retry
+              </button>
+            </div>
+          `;
+        }
+        showToast("Check-in failed. Please retry.", "error");
+      }
+    }
+
+    function showConfirmation(attendee, timestamp) {
+      lookupSection.classList.add("hidden");
+      confirmationSection.classList.remove("hidden");
+      confirmName.textContent = attendee.name;
+      confirmModeBadge.innerHTML = getModeBadgeHtml(attendee.mode);
+      confirmAffiliation.innerHTML = getAffiliationHtml(attendee.affiliation);
+      confirmTime.textContent = formatTimestamp(timestamp);
+    }
+
+    function resetKioskForm() {
+      confirmationSection.classList.add("hidden");
+      lookupSection.classList.remove("hidden");
+      resultContainer.classList.add("hidden");
+      resultContainer.innerHTML = "";
+      emailInput.value = "";
+      selectedMultiId = null;
+      emailInput.focus();
+    }
+
+    // =========================================================================
+    // 7. ORGANIZER DASHBOARD
+    // =========================================================================
+    function renderCloudStatusBanner() {
+      if (!cloudStatusBanner) return;
+
+      if (cloudStatus === "connected") {
+        cloudStatusBanner.className = "flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 border text-sm bg-emerald-50/70 border-emerald-200 text-emerald-900";
+        cloudStatusBanner.innerHTML = `
+          <div class="flex items-center gap-2 font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span>Connected to Google Sheets</span>
+          </div>
+          <span class="text-xs text-emerald-700">${lastSyncedAt ? "Last synced: " + escapeHtml(formatTimestamp(lastSyncedAt)) : "Live cloud sync active"}</span>
+        `;
+      } else if (cloudStatus === "syncing") {
+        cloudStatusBanner.className = "flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 border text-sm bg-blue-50/70 border-blue-200 text-blue-900";
+        cloudStatusBanner.innerHTML = `
+          <div class="flex items-center gap-2 font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
+            <span>Syncing with Google Sheets...</span>
+          </div>
+          <span class="text-xs text-blue-700">Fetching latest check-ins</span>
+        `;
+      } else if (cloudStatus === "error") {
+        cloudStatusBanner.className = "flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 border text-sm bg-rose-50/70 border-rose-200 text-rose-900";
+        cloudStatusBanner.innerHTML = `
+          <div class="flex items-center gap-2 font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span>Sync Error — Showing Cached Data</span>
+          </div>
+          <span class="text-xs text-rose-700">Click "Sync Now" to retry</span>
+        `;
+      } else {
+        cloudStatusBanner.className = "flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 border text-sm bg-slate-100 border-slate-200 text-slate-700";
+        cloudStatusBanner.innerHTML = `
+          <div class="flex items-center gap-2 font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+            <span>Local Kiosk Mode</span>
+          </div>
+          <span class="text-xs text-slate-500">Stored in this browser's localStorage</span>
+        `;
+      }
+    }
+
+    function renderDashboard() {
+      renderCloudStatusBanner();
+
+      const total = ATTENDEES.length;
+      const onsiteTotal = ATTENDEES.filter((a) => a.mode === "Onsite").length;
+      const onlineTotal = ATTENDEES.filter((a) => a.mode === "Online").length;
+
+      let checkedCount = 0;
+      let onsiteChecked = 0;
+      let onlineChecked = 0;
+
+      ATTENDEES.forEach((a) => {
+        if (checkins[String(a.id)]) {
+          checkedCount++;
+          if (a.mode === "Onsite") onsiteChecked++;
+          else onlineChecked++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+      statTotal.textContent = String(total);
+      statCheckedIn.textContent = String(checkedCount);
+      statCheckedInPct.textContent = pct + "%";
+      statOnsite.innerHTML = `${onsiteChecked} <span class="text-base font-medium text-slate-400">/ ${onsiteTotal}</span>`;
+      statOnline.innerHTML = `${onlineChecked} <span class="text-base font-medium text-slate-400">/ ${onlineTotal}</span>`;
+
+      const query = dashSearchInput.value.trim().toLowerCase();
+      const filtered = ATTENDEES.filter((a) => {
+        const isChecked = Boolean(checkins[String(a.id)]);
+        if (currentFilter === "checked" && !isChecked) return false;
+        if (currentFilter === "unchecked" && isChecked) return false;
+        if (currentFilter === "Onsite" && a.mode !== "Onsite") return false;
+        if (currentFilter === "Online" && a.mode !== "Online") return false;
+
+        if (!query) return true;
+        return (
+          a.name.toLowerCase().includes(query) ||
+          a.email.toLowerCase().includes(query) ||
+          a.affiliation.toLowerCase().includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        attendeeTableBody.innerHTML = "";
+        tableEmptyState.classList.remove("hidden");
+        return;
+      }
+
+      tableEmptyState.classList.add("hidden");
+      attendeeTableBody.innerHTML = filtered
+        .map((a) => {
+          const checkedAt = checkins[String(a.id)];
+          return `
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-3 px-4 text-xs font-medium text-slate-400">${a.id}</td>
+              <td class="py-3 px-4">
+                <div class="font-semibold text-slate-900">${escapeHtml(a.name)}</div>
+                <div class="text-xs text-slate-500">${escapeHtml(a.email)}</div>
+              </td>
+              <td class="py-3 px-4 text-slate-600">${getAffiliationHtml(a.affiliation)}</td>
+              <td class="py-3 px-4">${getModeBadgeHtml(a.mode)}</td>
+              <td class="py-3 px-4">
+                ${
+                  checkedAt
+                    ? `
+                      <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                        Checked In
+                      </span>
+                      <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(formatTimestamp(checkedAt))}</div>
+                    `
+                    : `<span class="text-xs font-medium text-slate-400">Not Yet</span>`
+                }
+              </td>
+              <td class="py-3 px-4 text-right">
+                ${
+                  checkedAt
+                    ? `
+                      <button
+                        type="button"
+                        onclick="handleManualToggle(${a.id}, 'undo', this)"
+                        class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-600 text-xs font-semibold transition-colors"
+                      >
+                        Undo
+                      </button>
+                    `
+                    : `
+                      <button
+                        type="button"
+                        onclick="handleManualToggle(${a.id}, 'checkin', this)"
+                        class="px-3 py-1.5 rounded-lg bg-navy hover:bg-navy-dark text-white text-xs font-semibold transition-colors"
+                      >
+                        Check In
+                      </button>
+                    `
+                }
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    async function handleManualToggle(attendeeId, action, buttonEl) {
+      const attendee = ATTENDEES.find((a) => a.id === attendeeId);
+      if (!attendee) return;
+
+      if (buttonEl) {
+        buttonEl.disabled = true;
+        buttonEl.textContent = "...";
+      }
+
+      try {
+        if (action === "checkin") {
+          const timestamp = new Date().toISOString();
+          await postToSheet({
+            action: "checkin",
+            id: attendee.id,
+            name: attendee.name,
+            affiliation: attendee.affiliation,
+            email: attendee.email,
+            mode: attendee.mode,
+            timestamp: timestamp,
+          });
+          checkins[String(attendee.id)] = timestamp;
+          saveLocalCheckins();
+          showToast("Checked in " + attendee.name, "success");
+        } else {
+          await postToSheet({
+            action: "undo",
+            id: attendee.id,
+          });
+          delete checkins[String(attendee.id)];
+          saveLocalCheckins();
+          showToast("Undid check-in for " + attendee.name, "info");
+        }
+        cloudStatus = isCloudConfigured() ? "connected" : "local";
+        lastSyncedAt = new Date().toISOString();
+      } catch (err) {
+        showToast("Sync failed. Please try again.", "error");
+      } finally {
+        renderDashboard();
+      }
+    }
+
+    function exportCsv() {
+      const headers = ["ID", "Name", "Affiliation", "Email", "Mode of Attendance", "Status", "Checked In At"];
+      const rows = ATTENDEES.map((a) => {
+        const checkedAt = checkins[String(a.id)] || "";
+        return [
+          a.id,
+          a.name,
+          a.affiliation,
+          a.email,
+          a.mode,
+          checkedAt ? "Checked In" : "Not Checked In",
+          checkedAt,
+        ]
+          .map((val) => `"${String(val).replace(/"/g, '""')}"`)
+          .join(",");
+      });
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "TERG_Inaugural_Meeting_CheckIns.csv";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("CSV exported", "success");
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    emailSearchForm.addEventListener("submit", handleEmailSearch);
+
+    nextAttendeeBtn.addEventListener("click", resetKioskForm);
+
+    toggleViewBtn.addEventListener("click", () => {
+      if (currentView === "checkin") {
+        currentView = "organizer";
+        checkinView.classList.add("hidden");
+        organizerView.classList.remove("hidden");
+        toggleViewLabel.textContent = "Back to Check-In";
+        renderDashboard();
+      } else {
+        currentView = "checkin";
+        organizerView.classList.add("hidden");
+        checkinView.classList.remove("hidden");
+        toggleViewLabel.textContent = "Organizer Dashboard";
+      }
+    });
+
+    dashSearchInput.addEventListener("input", renderDashboard);
+
+    filterButtons.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      currentFilter = btn.getAttribute("data-filter");
+      filterButtons.querySelectorAll("button[data-filter]").forEach((b) => {
+        const active = b.getAttribute("data-filter") === currentFilter;
+        b.className = active
+          ? "filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-navy text-white"
+          : "filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200";
+      });
+      renderDashboard();
+    });
+
+    syncNowBtn.addEventListener("click", () => syncFromSheet(true));
+    exportCsvBtn.addEventListener("click", exportCsv);
+
+    openResetModalBtn.addEventListener("click", () => {
+      resetModal.classList.remove("hidden");
+      resetModal.classList.add("flex");
+    });
+
+    cancelResetBtn.addEventListener("click", () => {
+      resetModal.classList.add("hidden");
+      resetModal.classList.remove("flex");
+    });
+
+    confirmResetBtn.addEventListener("click", () => {
+      checkins = {};
+      saveLocalCheckins();
+      resetModal.classList.add("hidden");
+      resetModal.classList.remove("flex");
+      renderDashboard();
+      showToast("Local cache cleared", "info");
+    });
+
+    // Initial cloud sync on load
+    syncFromSheet(false);
+  </script>
+</body>
+</html>
